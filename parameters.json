@@ -1,0 +1,641 @@
+{
+  "muse_width": {
+    "value": 310.0,
+    "status": "KNOWN",
+    "note": ""
+  },
+  "muse_depth": {
+    "value": 112.0,
+    "status": "KNOWN",
+    "note": ""
+  },
+  "muse_total_height_with_caps": {
+    "value": 39.0,
+    "status": "KNOWN",
+    "note": "約 39"
+  },
+  "muse_native_tilt_deg": {
+    "value": 6.5,
+    "status": "KNOWN",
+    "note": "原廠規格: 原生 6.5° 傾角"
+  },
+  "muse_case_front_height": {
+    "value": 19.0,
+    "status": "KNOWN*",
+    "note": "原廠標示高度 19 mm, 推定為前緣外殼高度 (待確認)"
+  },
+  "muse_case_back_height": {
+    "value": 31.76,
+    "status": "DERIVED",
+    "note": "= 前緣 + 112 × tan 6.5° (後緣高出 12.76 mm)"
+  },
+  "muse_cap_protrusion": {
+    "value": 7.24,
+    "status": "DERIVED",
+    "note": "= 總高 39 - 外殼後緣高度"
+  },
+  "muse_weight_kg": {
+    "value": 1.2,
+    "status": "KNOWN",
+    "note": "原廠規格"
+  },
+  "muse_profile": {
+    "value": "前 19 / 後 31.76 / 深 112, 底面平",
+    "status": "KNOWN",
+    "note": "使用者確認的側面剖面"
+  },
+  "muse_top_band_height": {
+    "value": 10.0,
+    "status": "ASSUMED",
+    "note": "上段深色頂框的垂直高度 (照片估計), 待實測"
+  },
+  "muse_lower_body_inset": {
+    "value": 1.5,
+    "status": "ASSUMED",
+    "note": "下段淺色下殼相對上框往內縮的深度 (UNKNOWN, 照片無法量測), 四周相同"
+  },
+  "muse_foot_diameter_legacy": {
+    "value": 10.0,
+    "status": "DESIGN",
+    "note": "僅供 TPU 杯壁厚推導 (原圓形腳墊假設, 已改為長條腳墊)"
+  },
+  "muse_foot_height": {
+    "value": 1.5,
+    "status": "ASSUMED",
+    "note": "腳墊厚度 UNKNOWN (使用者資料: 未知)"
+  },
+  "muse_bottom_front_flat_depth": {
+    "value": 41.6,
+    "status": "USER_EST",
+    "note": "前方水平底面深度 (水平面交界線)"
+  },
+  "muse_bottom_bump_xy": {
+    "value": [
+      292.0,
+      60.0
+    ],
+    "status": "USER_EST",
+    "note": "底部凸起 292×60, 左右內縮 9, 後緣內縮 10.4"
+  },
+  "muse_bottom_bump_max_height": {
+    "value": 6.3,
+    "status": "USER_EST",
+    "note": "凸起後緣最大高度; 凸起底面與前方水平面同平面"
+  },
+  "muse_bottom_relief_slope_deg": {
+    "value": 5.99,
+    "status": "DERIVED",
+    "note": "= atan(6.3/60); 若此斜面與頂面同為 6.5°, 凸起後緣應為 6.84 mm"
+  },
+  "muse_feet_rear": {
+    "value": {
+      "L": 30.0,
+      "W": 6.0,
+      "R": 3.0,
+      "side_inset": 14.0,
+      "rear_inset": 12.0
+    },
+    "status": "USER_EST",
+    "note": ""
+  },
+  "muse_feet_front": {
+    "value": {
+      "L": 24.0,
+      "W": 5.0,
+      "R": 2.5,
+      "side_inset": 4.0,
+      "front_inset": 4.0
+    },
+    "status": "USER_EST",
+    "note": ""
+  },
+  "muse_key_area_front_margin": {
+    "value": 8.0,
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "muse_usb_x_from_left": {
+    "value": 155.0,
+    "status": "ASSUMED",
+    "note": "接口橫向位置 UNKNOWN, 依附圖約置中; Muse65 改用直插線, 線材垂直往後"
+  },
+  "muse_usb_z_above_case_bottom": {
+    "value": 9.0,
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "muse_glass_back_zone": {
+    "value": "底部凸起 292×60 (X 9–301, Y 41.6–101.6), 腳墊除外; 其餘底面亦不受力",
+    "status": "USER_EST",
+    "note": "凸起區 = 裝飾配重 / 玻璃背板; 骨架只經由原廠腳墊受力"
+  },
+  "fn_width": {
+    "value": 255.1,
+    "status": "KNOWN",
+    "note": ""
+  },
+  "fn_depth": {
+    "value": 27.1,
+    "status": "KNOWN",
+    "note": ""
+  },
+  "fn_total_height": {
+    "value": 28.5,
+    "status": "KNOWN",
+    "note": "誤差 ±1"
+  },
+  "fn_case_height": {
+    "value": 18.0,
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "fn_usb_z_above_bottom": {
+    "value": 9.0,
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "fn_usb_side": {
+    "value": "right",
+    "status": "KNOWN",
+    "note": "原廠規格圖 USB 在左端; 鍵盤前後無高低差, 使用者確認旋轉 180° 使用 → USB 在右側"
+  },
+  "fn_bottom_feet": {
+    "value": "未知",
+    "status": "UNKNOWN",
+    "note": "以軟墊整面承托暫代"
+  },
+  "fn_native_tilt_deg": {
+    "value": 0.0,
+    "status": "KNOWN",
+    "note": "原生無傾角; 由骨架斜面墊成與 Muse65 相同 6.5°"
+  },
+  "f20_width": {
+    "value": 80.0,
+    "status": "KNOWN",
+    "note": "約"
+  },
+  "f20_depth": {
+    "value": 118.0,
+    "status": "KNOWN",
+    "note": "使用者三視圖"
+  },
+  "f20_total_height_with_caps": {
+    "value": 41.0,
+    "status": "KNOWN",
+    "note": "使用者三視圖 (外殼底到後排鍵帽頂, 不含腳墊: ASSUMED)"
+  },
+  "f20_case_front_height": {
+    "value": 15.0,
+    "status": "KNOWN",
+    "note": "左側視圖"
+  },
+  "f20_case_back_height": {
+    "value": 27.0,
+    "status": "KNOWN",
+    "note": "左側視圖"
+  },
+  "f20_native_tilt_deg": {
+    "value": 5.81,
+    "status": "DERIVED",
+    "note": "= atan(12/118); 圖上鍵帽線標約 5.5°"
+  },
+  "f20_cap_protrusion": {
+    "value": 14.0,
+    "status": "DERIVED",
+    "note": "= 總高 41 - 後緣 27"
+  },
+  "f20_foot_diameter": {
+    "value": 9.0,
+    "status": "KNOWN",
+    "note": "底視圖 Ø9"
+  },
+  "f20_foot_height": {
+    "value": 1.5,
+    "status": "ASSUMED",
+    "note": "厚度 UNKNOWN"
+  },
+  "f20_foot_inset": {
+    "value": 8.0,
+    "status": "USER_EST",
+    "note": "腳墊中心距邊緣, 由底視圖比例推估"
+  },
+  "f20_usb_x_from_left": {
+    "value": 11.0,
+    "status": "USER_EST",
+    "note": "USB-C 在後側靠左, 由俯視圖比例推估"
+  },
+  "f20_usb_z_above_case_bottom": {
+    "value": 15.0,
+    "status": "ASSUMED",
+    "note": "高度 UNKNOWN; 須高於後下倒角"
+  },
+  "f20_front_bottom_chamfer_YxZ": {
+    "value": [
+      6.0,
+      4.0
+    ],
+    "status": "ASSUMED",
+    "note": "左側視圖前下倒角, 由比例推估"
+  },
+  "f20_rear_bottom_chamfer_YxZ": {
+    "value": [
+      9.0,
+      8.0
+    ],
+    "status": "ASSUMED",
+    "note": "左側視圖後下倒角, 由比例推估"
+  },
+  "f20_side_recess_y_from_front_and_height": {
+    "value": [
+      25.6,
+      95.9,
+      12.0
+    ],
+    "status": "ASSUMED",
+    "note": "側面凹槽 (圖示約 68 mm 長), 深度 1 mm ASSUMED"
+  },
+  "gap_muse_f20": {
+    "value": 3.0,
+    "status": "DESIGN",
+    "note": "目標 2–4"
+  },
+  "beam_width": {
+    "value": 18.0,
+    "status": "DESIGN",
+    "note": "15–20"
+  },
+  "beam_thickness": {
+    "value": 3.5,
+    "status": "DESIGN",
+    "note": "3–4"
+  },
+  "long_beam_width": {
+    "value": 16.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "tolerance_per_side": {
+    "value": 0.4,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "tpu_pad_thickness": {
+    "value": 1.2,
+    "status": "DESIGN",
+    "note": "1–1.5"
+  },
+  "foot_pocket_depth": {
+    "value": 1.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "tpu_cup_od": {
+    "value": 14.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "tpu_cup_height": {
+    "value": 2.5,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "clip_wall_thickness": {
+    "value": 2.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "clip_cover_case_lower_edge": {
+    "value": 3.0,
+    "status": "DESIGN",
+    "note": "只接觸外殼下緣 3 mm"
+  },
+  "clip_length": {
+    "value": 12.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "channel_inner_width": {
+    "value": 8.0,
+    "status": "DESIGN",
+    "note": "6–8"
+  },
+  "channel_inner_depth": {
+    "value": 6.0,
+    "status": "DESIGN",
+    "note": "5–6, 取上限讓線材完全低於槽壁"
+  },
+  "channel_wall": {
+    "value": 1.8,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "channel_floor": {
+    "value": 1.5,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "usb_cable_od": {
+    "value": 4.0,
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "cable_bend_radius": {
+    "value": 15.0,
+    "status": "ASSUMED",
+    "note": "≥ 約 4×線徑, 依實際線材規格"
+  },
+  "usb_c_90deg_plug_WxDxH": {
+    "value": [
+      12.0,
+      11.0,
+      7.0
+    ],
+    "status": "ASSUMED",
+    "note": "功能列用 90° USB-C (往後出線)"
+  },
+  "usb_c_straight_plug_len_body_relief": {
+    "value": [
+      15.0,
+      10.0
+    ],
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "usb_c_straight_plug_WxH": {
+    "value": [
+      12.0,
+      7.0
+    ],
+    "status": "ASSUMED",
+    "note": ""
+  },
+  "usb_insertion_margin": {
+    "value": 2.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "printer_bed": {
+    "value": 256.0,
+    "status": "ASSUMED",
+    "note": "列印平台尺寸 UNKNOWN"
+  },
+  "gap_muse_fn": {
+    "value": 1.0,
+    "status": "DESIGN",
+    "note": "功能列前下緣貼齊 Muse65 後側, 留 1 mm 避免硬碰硬"
+  },
+  "fn_usb_90deg_cable_exit_from_port_face": {
+    "value": 7.0,
+    "status": "ASSUMED",
+    "note": "功能列用 90° USB-C, 線材往後 (+Y) 出"
+  },
+  "anti_slip_pad_protrusion": {
+    "value": 2.0,
+    "status": "DESIGN",
+    "note": "TPU 止滑墊凸出骨架底面高度 = 骨架離桌面"
+  },
+  "anti_slip_pad_diameter": {
+    "value": 9.0,
+    "status": "DESIGN",
+    "note": "TPU 止滑墊, 壓入凹槽, 不用背膠"
+  },
+  "kickstand_lift_stage1": {
+    "value": 7.5,
+    "status": "DESIGN",
+    "note": "第一段 (內腳) 展開後在後方支撐梁處的加高量"
+  },
+  "kickstand_lift_stage2": {
+    "value": 11.3,
+    "status": "DESIGN",
+    "note": "第二段 (U 形外框腳) 加高量; 受收納座長度限制 (不能碰右上蓋後裙邊)"
+  },
+  "kickstand_outer_width": {
+    "value": 18.0,
+    "status": "DESIGN",
+    "note": "U 形外框腳總寬 (樣式參考使用者鍵盤的兩段式腳架)"
+  },
+  "kickstand_outer_rail": {
+    "value": 2.5,
+    "status": "DESIGN",
+    "note": "外框側邊寬"
+  },
+  "kickstand_outer_crossbar": {
+    "value": 1.5,
+    "status": "DESIGN",
+    "note": "外框尖端橫桿寬 (包止滑條)"
+  },
+  "kickstand_thickness": {
+    "value": 3.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "kickstand_pin_diameter": {
+    "value": 3.0,
+    "status": "DESIGN",
+    "note": "Ø3 PETG 列印插銷 (圓帽 + 開口倒鉤, 卡在收納座外側); 腳架孔 Ø3.3, 收納座孔 Ø3.2"
+  },
+  "kickstand_pin_head": {
+    "value": {
+      "head_r": 2.5,
+      "head_t": 1.0,
+      "lip_r": 1.9,
+      "lip_t": 0.8,
+      "slot": 0.8,
+      "slot_len": 5.0,
+      "flat": 0.3
+    },
+    "status": "DESIGN",
+    "note": "插銷: 圓帽 Ø5×1 / 倒鉤 Ø3.8×0.8 / 開口 0.8×5 / 底部削平 0.3 (躺著列印)"
+  },
+  "kickstand_barrel_radius": {
+    "value": 2.6,
+    "status": "DESIGN",
+    "note": "鉸鏈筒半徑, 銷孔 Ø3.3 外留約 0.95 mm 壁厚"
+  },
+  "kickstand_acute_angle_deg": {
+    "value": 80.0,
+    "status": "DESIGN",
+    "note": "展開後腳與骨架底面的銳角, 位於後側 (腳轉過垂直, 尖端略在鉸鏈後方)"
+  },
+  "kickstand_hinge_y": {
+    "value": 136.2,
+    "status": "DESIGN",
+    "note": "鉸鏈在收納座後端 (尖端朝前); 收納座後端不碰右上蓋後裙邊, 前端不伸到 F20 下方"
+  },
+  "kickstand_tip_boot": {
+    "value": {
+      "flap": 0.8,
+      "end": 1.0,
+      "len": 4.0
+    },
+    "status": "DESIGN",
+    "note": "TPU 尖端止滑套 (U 形套在腳架尖端, 兩側開口): 側片厚 / 底厚 / 包覆長度"
+  },
+  "kickstand_detent": {
+    "value": {
+      "bump_r": 0.5,
+      "bump_h": 0.5,
+      "dimple_r": 0.6,
+      "off": 3.2,
+      "inner_off": 4.4
+    },
+    "status": "DESIGN",
+    "note": "鉸鏈筒兩端凸點 → 收納座側壁凹坑 (收起 / 展開各一); 凸點比間隙多 0.1 mm, 靠變形卡住"
+  },
+  "riser_frame_member": {
+    "value": 4.0,
+    "status": "DESIGN",
+    "note": "F1–F12 支撐骨架的柱/梁寬度"
+  },
+  "riser_bottom_rail": {
+    "value": 5.0,
+    "status": "DESIGN",
+    "note": "底部橫桿高度, 涵蓋 Muse65 後側限位襯墊"
+  },
+  "frame_split_x": {
+    "value": 200.0,
+    "status": "DESIGN",
+    "note": "左右骨架分段: 對接 + 上下夾扣件 (前梁/後梁各一組)"
+  },
+  "frame_butt_gap": {
+    "value": 0.2,
+    "status": "DESIGN",
+    "note": "左右段對接縫"
+  },
+  "joint_clamp": {
+    "value": {
+      "L": 30.0,
+      "W": 14.0,
+      "recess": 1.0,
+      "plate": 1.5,
+      "pin_d": 2.4,
+      "lip_d": 3.0,
+      "lip_h": 0.6,
+      "slot": 0.8,
+      "pin_dx": 8.0,
+      "pin_dy": 3.5
+    },
+    "status": "DESIGN",
+    "note": "上下夾扣件: 骨架上下各挖 1 mm 凹槽, 1.5 mm 上下板嵌入; 下板 4 支開口卡扣銷穿過骨架卡入上板沉孔. 拆: 用尖嘴鉗捏合銷頭或細起子壓下銷頭再抬起上板"
+  },
+  "f20_rigid_clearance_min": {
+    "value": 1.0,
+    "status": "DESIGN",
+    "note": "F20 外殼底與骨架硬質件最小間隙"
+  },
+  "f20_pocket_floor_z": {
+    "value": 1.0,
+    "status": "DESIGN",
+    "note": "腳墊凹槽底下至少留 1 mm 骨架"
+  },
+  "f20_keycap_above_muse_plane": {
+    "value": 2.1,
+    "status": "DERIVED",
+    "note": "F20 前排鍵帽比 Muse65 高 (29 vs 26.24 mm 離各自外殼底); 骨架已無法再降"
+  },
+  "fn_bottom_front_z": {
+    "value": 19.0,
+    "status": "DERIVED",
+    "note": "取 [對齊 Muse 鍵帽平面] 與 [Muse 插頭禁區頂 +0.3] 較高者"
+  },
+  "f20_beam_x": {
+    "value": 353.0,
+    "status": "DESIGN",
+    "note": "F20 縱梁 / 腳架位置 (維持使用者指定的紅框位置)"
+  },
+  "anti_slip_pad_columns_x": {
+    "value": [
+      12.0,
+      155.0,
+      272.0,
+      385.0
+    ],
+    "status": "DESIGN",
+    "note": "止滑墊直列 X 位置 (各排對齊)"
+  },
+  "top_cover_magnet": {
+    "value": {
+      "magnet_d": 5.0,
+      "magnet_h": 2.0,
+      "pocket_d": 5.2,
+      "pocket_h": 2.1,
+      "frame_pocket_h": 1.1,
+      "recess_d": 5.6,
+      "recess_h": 1.0,
+      "inset": 3.6,
+      "foot_len": 8.0,
+      "foot_depth": 7.5,
+      "foot_h": 5.0
+    },
+    "status": "DESIGN",
+    "note": "骨架磁鐵凸出梁頂 0.9 mm 兼定位 (凹孔每邊 0.3 間隙); 兩磁鐵面間隙約 0.2 mm; 上蓋重量由裙邊承受"
+  },
+  "top_cover_magnet_feet": {
+    "value": [
+      [
+        "L",
+        120.0
+      ],
+      [
+        "B",
+        20.0
+      ],
+      [
+        "B",
+        336.2
+      ],
+      [
+        "R",
+        132.0
+      ]
+    ],
+    "status": "DESIGN",
+    "note": "左蓋: 左裙邊 Y120、後裙邊 X20 (骨架磁鐵讓出左腳架插銷路徑 Y≈134–139); 右蓋: 後裙邊 X336.2 (F20 線材缺口與右腳架收納座之間)、右裙邊 Y132 (下方有後梁)"
+  },
+  "muse_front_clip_x": {
+    "value": [
+      16.0,
+      294.0
+    ],
+    "status": "DESIGN",
+    "note": "Muse65 前限位扣: 與前腳墊同 X (使用者指定綠框位置)"
+  },
+  "f20_front_clip_x": {
+    "value": [
+      321.0,
+      385.0
+    ],
+    "status": "DESIGN",
+    "note": "F20 前限位扣左右各一, 與前腳墊同 X"
+  },
+  "kickstand_hinge_z": {
+    "value": 3.8,
+    "status": "DESIGN",
+    "note": "鉸鏈軸高度; 留空間給鉸鏈下後方的擋止凸耳"
+  },
+  "kickstand_pod_top_z": {
+    "value": 8.3,
+    "status": "DERIVED",
+    "note": "收納座頂面高度 (凹槽頂 + 1.5 mm 頂板)"
+  },
+  "kickstand_strip_min_thickness": {
+    "value": 0.8,
+    "status": "DESIGN",
+    "note": "止滑條斜切後最薄處厚度"
+  },
+  "top_cover_thickness": {
+    "value": 2.0,
+    "status": "DESIGN",
+    "note": ""
+  },
+  "top_cover_top": {
+    "value": "與功能列外殼頂面同一 6.5° 斜面",
+    "status": "DERIVED",
+    "note": ""
+  },
+  "fn_cable_notch_extra_clearance": {
+    "value": 6.0,
+    "status": "DESIGN",
+    "note": "右上蓋後裙邊藍線缺口往 +X 加寬, 讓裙邊遠離線材"
+  }
+}

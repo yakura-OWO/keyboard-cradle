@@ -1,0 +1,638 @@
+{
+  "interference": [
+    {
+      "a": "Muse65_Feet",
+      "b": "FootCup_Muse_1_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "Muse65_Feet",
+      "b": "FootCup_Muse_2_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "Muse65_Feet",
+      "b": "FootCup_Muse_3_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "Muse65_Feet",
+      "b": "FootCup_Muse_4_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "FnBar_Case",
+      "b": "FnPad_L_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "FnBar_Case",
+      "b": "FnPad_R_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "F20_Feet",
+      "b": "FootCup_F20_1_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "F20_Feet",
+      "b": "FootCup_F20_2_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "F20_Feet",
+      "b": "FootCup_F20_3_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    },
+    {
+      "a": "F20_Feet",
+      "b": "FootCup_F20_4_TPU",
+      "type": "designed_contact(腳墊坐於TPU杯底)"
+    }
+  ],
+  "notes": [],
+  "bottom_clearance_mm": {
+    "muse_rigid_min": 1.2,
+    "f20_rigid_min": 1.079,
+    "note": "硬質件與外殼底面最小距離; 唯一受力點為原廠腳墊 → TPU 杯"
+  },
+  "muse_bottom": {
+    "relief_slope_deg": 5.99,
+    "rear_face_bottom_edge_above_case_bottom": 7.23,
+    "usb_center_above_case_bottom": 9.0,
+    "usb_receptacle_bottom_margin_to_edge": 0.17,
+    "rear_stop_liner_z_above_case_bottom": [
+      8.27,
+      11.27
+    ],
+    "feet": [
+      {
+        "c": [
+          16.0,
+          6.5
+        ],
+        "LxW": [
+          24.0,
+          5.0
+        ]
+      },
+      {
+        "c": [
+          294.0,
+          6.5
+        ],
+        "LxW": [
+          24.0,
+          5.0
+        ]
+      },
+      {
+        "c": [
+          29.0,
+          97.0
+        ],
+        "LxW": [
+          30.0,
+          6.0
+        ]
+      },
+      {
+        "c": [
+          281.0,
+          97.0
+        ],
+        "LxW": [
+          30.0,
+          6.0
+        ]
+      }
+    ],
+    "note": "唯一受力點 = 4 顆原廠止滑墊 → TPU 長條杯; 凸起 (配重/玻璃) 區不接觸"
+  },
+  "removal_path_hits": {
+    "muse": [],
+    "fn": [],
+    "f20": []
+  },
+  "print_bed": {
+    "Frame_Left_PETG": {
+      "size": [
+        202.1,
+        147.7,
+        25.5
+      ],
+      "fits": true
+    },
+    "Frame_Right_PETG": {
+      "size": [
+        196.4,
+        149.2,
+        25.5
+      ],
+      "fits": true
+    },
+    "JointClamp_Front_Bottom_PETG": {
+      "size": [
+        30.0,
+        14.0,
+        4.5
+      ],
+      "fits": true
+    },
+    "JointClamp_Front_Top_PETG": {
+      "size": [
+        30.0,
+        14.0,
+        1.5
+      ],
+      "fits": true
+    },
+    "JointClamp_Rear_Bottom_PETG": {
+      "size": [
+        30.0,
+        14.0,
+        4.5
+      ],
+      "fits": true
+    },
+    "JointClamp_Rear_Top_PETG": {
+      "size": [
+        30.0,
+        14.0,
+        1.5
+      ],
+      "fits": true
+    },
+    "TopCover_Left_PETG": {
+      "size": [
+        38.6,
+        33.2,
+        37.1
+      ],
+      "fits": true
+    },
+    "TopCover_Right_PETG": {
+      "size": [
+        104.0,
+        33.2,
+        37.1
+      ],
+      "fits": true
+    },
+    "KickstandOuter_L_PETG": {
+      "size": [
+        19.0,
+        18.8,
+        6.1
+      ],
+      "fits": true
+    },
+    "KickstandInner_L_PETG": {
+      "size": [
+        13.2,
+        14.9,
+        6.1
+      ],
+      "fits": true
+    },
+    "KickPin_L_PETG": {
+      "size": [
+        25.8,
+        5.0,
+        3.7
+      ],
+      "fits": true
+    },
+    "KickstandOuter_R_PETG": {
+      "size": [
+        19.0,
+        18.8,
+        6.1
+      ],
+      "fits": true
+    },
+    "KickstandInner_R_PETG": {
+      "size": [
+        13.2,
+        14.9,
+        6.1
+      ],
+      "fits": true
+    },
+    "KickPin_R_PETG": {
+      "size": [
+        25.8,
+        5.0,
+        3.7
+      ],
+      "fits": true
+    },
+    "Clip_Muse_L_Front_Liner_TPU": {
+      "size": [
+        1.2,
+        12.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_Muse_L_Rear_Liner_TPU": {
+      "size": [
+        1.2,
+        12.0,
+        4.3
+      ],
+      "fits": true
+    },
+    "Clip_Muse_Front_L_Liner_TPU": {
+      "size": [
+        12.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_Muse_Front_R_Liner_TPU": {
+      "size": [
+        12.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_F20_R_Front_Liner_TPU": {
+      "size": [
+        1.2,
+        12.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_F20_R_Rear_Liner_TPU": {
+      "size": [
+        1.2,
+        12.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_F20_Front_L_Liner_TPU": {
+      "size": [
+        12.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "Clip_F20_Front_R_Liner_TPU": {
+      "size": [
+        12.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "FootCup_Muse_1_TPU": {
+      "size": [
+        28.0,
+        9.0,
+        2.5
+      ],
+      "fits": true
+    },
+    "FootCup_Muse_2_TPU": {
+      "size": [
+        28.0,
+        9.0,
+        2.5
+      ],
+      "fits": true
+    },
+    "FootCup_Muse_3_TPU": {
+      "size": [
+        34.0,
+        10.0,
+        2.5
+      ],
+      "fits": true
+    },
+    "FootCup_Muse_4_TPU": {
+      "size": [
+        34.0,
+        10.0,
+        2.5
+      ],
+      "fits": true
+    },
+    "FootCup_F20_1_TPU": {
+      "size": [
+        14.0,
+        14.0,
+        2.4
+      ],
+      "fits": true
+    },
+    "FootCup_F20_2_TPU": {
+      "size": [
+        14.0,
+        14.0,
+        2.4
+      ],
+      "fits": true
+    },
+    "FootCup_F20_3_TPU": {
+      "size": [
+        14.0,
+        14.0,
+        2.4
+      ],
+      "fits": true
+    },
+    "FootCup_F20_4_TPU": {
+      "size": [
+        14.0,
+        14.0,
+        2.4
+      ],
+      "fits": true
+    },
+    "FnPad_L_TPU": {
+      "size": [
+        28.0,
+        26.9,
+        4.3
+      ],
+      "fits": true
+    },
+    "MuseRearStop_L_TPU": {
+      "size": [
+        31.6,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "FnLiner_L_Rear_TPU": {
+      "size": [
+        28.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "FnLiner_L_End_TPU": {
+      "size": [
+        1.2,
+        26.9,
+        6.1
+      ],
+      "fits": true
+    },
+    "FnPad_R_TPU": {
+      "size": [
+        28.0,
+        26.9,
+        4.3
+      ],
+      "fits": true
+    },
+    "MuseRearStop_R_TPU": {
+      "size": [
+        31.6,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "FnLiner_R_Rear_TPU": {
+      "size": [
+        28.0,
+        1.2,
+        3.0
+      ],
+      "fits": true
+    },
+    "FnLiner_R_End_TPU": {
+      "size": [
+        1.2,
+        26.9,
+        6.1
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_1_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_2_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_3_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_4_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_5_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_6_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_7_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_8_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_9_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_10_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "AntiSlipPad_11_TPU": {
+      "size": [
+        9.0,
+        9.0,
+        3.0
+      ],
+      "fits": true
+    },
+    "KickstandStripOuter_L_TPU": {
+      "size": [
+        18.0,
+        3.6,
+        4.6
+      ],
+      "fits": true
+    },
+    "KickstandStripInner_L_TPU": {
+      "size": [
+        12.2,
+        5.9,
+        4.6
+      ],
+      "fits": true
+    },
+    "KickstandStripOuter_R_TPU": {
+      "size": [
+        18.0,
+        3.6,
+        4.6
+      ],
+      "fits": true
+    },
+    "KickstandStripInner_R_TPU": {
+      "size": [
+        12.2,
+        5.9,
+        4.6
+      ],
+      "fits": true
+    },
+    "TestCoupon_Tolerance_PETG": {
+      "size": [
+        43.6,
+        24.0,
+        3.5
+      ],
+      "fits": true
+    }
+  },
+  "non_manifold_edges": {},
+  "height_match": {
+    "muse_keycap_top_front_back": [
+      32.35,
+      43.2
+    ],
+    "f20_keycap_plane_offset_vs_muse": 2.098,
+    "fn_keycap_top_center": 49.22,
+    "muse_extrapolated_plane_at_fn": 46.08,
+    "fn_above_muse_plane_mm": 3.14,
+    "tilt_deg": {
+      "muse": 6.5,
+      "f20": 6.5,
+      "fn": 6.5
+    },
+    "muse_total_height_on_skeleton": 44.2
+  },
+  "layout": {
+    "fn_x": [
+      36.98,
+      292.07
+    ],
+    "fn_y": [
+      115.04,
+      141.96
+    ],
+    "fn_bottom_z": 19.0,
+    "f20_x0": 313.0,
+    "f20_front_bottom_z": 4.5,
+    "f20_boss_heights_above_beam": [
+      0.0,
+      0.0,
+      0.58,
+      0.58
+    ],
+    "fn_front_gap_to_muse_top_bottom": [
+      1.0,
+      3.04
+    ],
+    "overall_xy": {
+      "x": [
+        -2.1,
+        396.6
+      ],
+      "y": [
+        -3.6,
+        145.6
+      ],
+      "z_max": 49.9
+    }
+  },
+  "cable_bend_radius_mm": 15.0,
+  "desk_z": -2.0,
+  "kick_barrel_bottom_above_desk": 3.2,
+  "lowest_point_folded": -2.0,
+  "heights_above_desk": {
+    "muse_keycap_front_back": [
+      34.35,
+      45.2
+    ],
+    "fn_keycap_top": 51.22,
+    "fn_vs_muse_plane_mm": 3.14
+  },
+  "kickstand": {
+    "stage1_inner": {
+      "lift_mm": 7.5,
+      "tilt_deg": 10.1,
+      "leg_mm": 12.3,
+      "width_mm": 12.2
+    },
+    "stage2_outer": {
+      "lift_mm": 11.3,
+      "tilt_deg": 11.91,
+      "leg_mm": 16.22,
+      "width_mm": 18.0
+    },
+    "folded_tilt_deg": 6.5,
+    "acute_angle_rear_deg": 80.0,
+    "deploy_rotation_deg": 100.0,
+    "pod_y": [
+      116.41,
+      141.4
+    ],
+    "spur_r": 3.6,
+    "hinge_z": 3.8
+  }
+}

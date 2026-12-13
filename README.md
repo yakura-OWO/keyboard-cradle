@@ -1,281 +1,270 @@
-# 三模組鍵盤隱藏式底部骨架 — 概念版 v1.0
+# Keyboard Cradle — Hidden Underbody Skeleton for a Three-Board Setup (concept v1.10)
 
-> **v1.10 修改：** 上蓋改用磁鐵固定（原本只靠重量放在梁上）。磁鐵藏在上蓋**裙邊底部內側的小墊塊**（8 × 7.5 × 5 mm）裡，外觀看不到；左蓋：左裙邊 Y 120、後裙邊 X 20；右蓋：後裙邊 X 336.2、右裙邊 Y 132。骨架梁頂對應位置開 Ø5.2 × 1.1 mm 淺槽，Ø5 × 2 磁鐵裝進去後**凸出梁頂 0.9 mm**，剛好卡進墊塊底部 Ø5.6 × 1.0 凹孔，兼作定位（不用定位柱、梁上不用凸台）。墊塊凹孔上方是上蓋磁鐵槽 Ø5.2 × 2.1，兩顆磁鐵面間隙約 0.2 mm。上蓋重量仍由裙邊承受。
->
-> **v1.9.1 修改：** 修正腳架插銷：銷桿原本停在收納座外壁 +0.01 mm，倒鉤唇從 +0.05 mm 才開始，兩者沒有相連（唇會印成散件）；現在銷桿延伸到唇尾，整支一體，開槽不變。所有 STL 做過網格檢查；有零面積面或浮點重複頂點的 12 個檔已無損修復，檔名加 `_repaired`（頂點位移 < 0.0001 mm，尺寸不變）。檢查與修復工具：`mesh_check.py`，結果：`mesh_check_before.json`、`mesh_repair_report.json`。
->
-> **v1.9 修改：** 腳架鉸鏈改用 Ø3 PETG 列印插銷（圓帽＋開口倒鉤，卡在收納座外側，不用鋼銷）；鉸鏈筒 R2.6、鉸鏈高 3.8、收納座頂 8.3；左腳架在 F1–F12 支撐骨架內，開一條插銷通道從支撐骨架左端（左上蓋下方）插入。卡點：外框卡收納座（收起／展開），內腳只在收起位置卡在外框內。
+**English** | [繁體中文](README.zh-TW.md)
 
-> **v1.8 修改：** 8 個限位扣的扣牆併入左右骨架一體列印（原本是獨立件、沒有固定方式）；TPU 襯墊維持分件，貼在扣牆內側。試裝套件加入一體式限位扣樣品。
+![Perspective render](renders/perspective.png)
 
-> **v1.7 修改：** 腳架止滑條底面斜切補償，展開後整面貼地；外框橫桿 1.5 mm、第二段加高 11.3 mm（約 11.9°）；新增 `test_kit/` 試裝套件與 `代工列印說明.md`；F20 掃掠檢查改為含前後下倒角。
+A parametric Blender model of a hidden underbody skeleton that holds three keyboards together as one unit:
 
-> **v1.6 修改：** 腳架銳角改到後側、80°（展開轉 100°，腳略往後傾）；第一段約 10.1°、第二段約 11.7°。
+- **Muse65** on the left,
+- a **12-key F1–F12 bar** behind it,
+- an **F20 numpad** on the right.
 
-> **v1.5 修改：** 腳架展開方向反過來（鉸鏈在後、尖端朝前），展開改為約 70° 銳角斜撐，擋止改成鉸鏈下後方的扇形凸耳頂住收納座台階；第一段約 10.2°、第二段約 11.9°。
+Nothing is glued. Each keyboard lifts out on its own, and every USB connector keeps a clear keep-out zone. The skeleton prints in sakura-pink PETG with TPU soft parts.
 
-> **v1.4 修改：** 腳架改為參考使用者鍵盤的兩段式巢狀腳架（U 形外框＋內腳，各帶米色止滑條）；第一段約 10.5°、第二段約 12.4°；鉸鏈前移到 Y 123.5。
+It is highly tailored to these three keyboards, but every dimension lives in a parameter registry (`prm()` in `build_model.py`, exported to `parameters.json`). **Fork it, change the parameters for your own keyboards, re-run the script, and print your own.**
 
-> **v1.3 修改：** 腳架加上展開擋塊、收起／展開兩段卡點，尖端套 TPU 止滑套；腳架本體縮短為 11 mm，展開仍是 10.4°。
+> **This is a concept version.** Several key dimensions are still ASSUMED (placeholder values). The model has **not been validated by a physical test fit and is not ready for a final print.** Print the test kit first.
 
-> **v1.2 修改：** 前限位扣移到前腳墊位置（Muse65 X 16／294；F20 改為左右兩個 X 321／385），X 55、X 353 兩根縱梁不再伸出前緣；骨架中間改成對接＋上下夾扣件（前梁、後梁各一組，不用螺絲）；移除左上蓋朝 Muse65 的前裙板；止滑墊改為購買矽膠板自行裁切（規格見「止滑墊採購」）。
+## Changelog (summary)
 
-> **v1.1 修改（列印準備）：** 骨架中間維持原本的搭接 15 mm，螺絲改成 M2（通孔 Ø2.4，前梁、後梁各 1 支；曾試改燕尾榫，但燕尾在垂直方向沒有固定，依使用者意見改回）。腳架收納座改成往上凸（頂面 6.6 mm），骨架底面全平，可以直接平放列印；鉸鏈改到 Y 127，展開後 10.4°。
+The full change history, with every dimension, is in [README.zh-TW.md](README.zh-TW.md).
 
-> **v1.0 修改：** 移除左右上蓋的櫻花鑲片與凹槽，上蓋頂面改為無圖案平面；依使用者的 F20 三視圖更新 F20；Muse65 前限位扣由 X 55／155 改為左右對稱的 X 55／255，右扣下方由前梁長出承托耳片。
-> - 尺寸：寬 80、深 118（原 120）、總高 41；外殼前 15 mm／後 27 mm，原生傾角約 5.8°（圖上鍵帽線標約 5.5°）；鍵帽凸出 14 mm。
-> - 外形：前下倒角、後下倒角、兩側約 70 mm 長的凹槽都已建出（尺寸由圖比例推估，ASSUMED）。鍵位改成圖上的配置：Esc／▤／Back(2u)、Num／/*−、7 8 9 +(直 2u)、4 5 6、1 2 3 Enter(直 2u)、0(2u) .。
-> - 骨架只補差額約 0.7°，讓 F20 也是 6.5°（原本要墊 6.5°，後腳墊座 10.7 mm → 現在只剩 0.6 mm）。
-> - 腳墊改為 Ø9、距邊約 8 mm。四顆腳墊下方都有從骨架底面起的圓形墊座，不管有沒有落在梁上都有承托。
-> - USB 改到後側靠左（離左緣約 11 mm，X 324）。線材、插頭禁區、右上蓋缺口都跟著移過去。F20 縱梁與右腳架維持在 X 353（你指定的位置）。
-> - 右側後限位扣移到 Y 103 避開側面凹槽；前限位扣襯墊改貼在前下倒角上方。
-> - **鍵帽高度：** F20 前排鍵帽離外殼底 29 mm，比 Muse65 的 26.24 mm 高。要讓兩者共面，F20 得比骨架頂面還低，做不到。現在 F20 鍵帽面比 Muse65 高 2.1 mm（F20 底和骨架保留 1 mm 間隙）。
+- **v1.10:** Top covers are now held by magnets; before, they only rested on the beams by gravity.
+  - Each cover has two small pads (8 × 7.5 × 5 mm) at the bottom inside of its skirt, invisible from outside. Each pad holds a Ø5 × 2 mm neodymium magnet in a Ø5.2 × 2.1 pocket.
+  - The matching frame magnet sits in a Ø5.2 × 1.1 pocket and protrudes 0.9 mm. That protrusion drops into a Ø5.6 × 1.0 recess in the pad, so the magnet also locates the cover. No posts or bosses are needed.
+  - The magnet faces are about 0.2 mm apart.
+- **v1.9.1:** Fixed the kickstand pin. The shaft and the barb lip were not connected; the shaft now runs through the lip.
+  - All STLs were mesh-checked with `mesh_check.py`.
+  - 12 files with zero-area faces or float-duplicate vertices were repaired losslessly and renamed `_repaired`. Vertex shift is < 0.0001 mm and dimensions are unchanged.
+  - Reports: `mesh_check_before.json`, `mesh_repair_report.json`.
+- **v1.9:** The kickstand hinge uses a printed Ø3 PETG pin (round head + split barb) instead of a steel pin. The left kickstand pin inserts through a channel from the left end of the F-row support.
+- **v1.8:** The 8 retaining-clip walls are now printed as part of the frame. Their TPU liners stay separate.
+- **v1.7:** The kickstand anti-slip strips are bevel-compensated so they lie flat when deployed. Added the `test_kit/` and the vendor print notes.
+- **v1.4–v1.6:** Two-stage nested kickstand (U-frame + inner leg). It deploys to 100°, leaving an 80° acute angle at the rear.
+- **v1.0–v1.3:**
+  - F20 updated from the user's three-view drawing.
+  - Center joint changed to a butt joint with snap clamps (no screws).
+  - Flat-bottom frame that prints without supports.
+- **v0.2–v0.9:**
+  - Muse65 underside and profile measured or estimated.
+  - All three boards set to 6.5° typing tilt.
+  - Cable-management parts removed; cables run straight back.
+  - Top covers added.
 
-> **v0.9 修改：** 依使用者由網路照片推估的 Muse65 底部資料更新（USER_EST，尚未實測）。
-> - 底部：前方 41.6 mm 是水平面；後方有 292×60 的凸起／配重區（左右各內縮 9 mm、後緣內縮 10.4 mm），凸起底面與前方水平面同平面。凸起外側的底面往後上升，凸起後緣高 6.3 mm（換算斜率約 6.0°），所以從側面看得到三角形缺口。
-> - 止滑墊改成 4 顆長條圓角：後 30×6（R3，左右內縮 14、後緣內縮 12），前 24×5（R2.5，四周內縮 4）。TPU 腳墊杯與骨架凹槽改成同形狀的長條；前腳墊在前梁前方，前梁長出承托耳片。
-> - Muse 左側限位扣維持前（Y 17）、後（Y 99）各一。後扣在底部斜面區，襯墊和扣牆頂面沿斜面上緣走，只貼下殼側面最下方 3 mm（離外殼底面 5.4–9.7 mm）。
-> - 後限位 TPU 襯墊改貼在下殼後表面「斜面上緣以上」的位置（離外殼底面 8.3–11.3 mm），由 F1–F12 支撐骨架前框頂梁頂住。
-> - 凸起區（配重／玻璃）不接觸任何零件，唯一受力點仍是原廠止滑墊。
+## Files
 
-> **v0.8 修改：** 側面剖面已確認（前 19 mm／後 31.76 mm／深 112 mm，底面平）。Muse65 外殼改為兩段：深色上框 + 往內縮的淺色下殼。後限位與 Muse65 的側面、前側限位扣都改成貼在內縮的下殼表面；後限位伸到上框正下方。
->
-> **v0.7 修改：** 依 Muse65 原廠規格改為原生 6.5° 傾角（標示高度 19 mm、重 1.2 kg）。F20（當時假設）與 F1–F12 原生是平的，改由骨架墊成同樣 6.5°：F20 用前低後高的腳墊杯墊座；F1–F12 支撐骨架頂面改成 6.5° 斜面；上蓋頂面也跟著變成斜面。腳架收起時三把都是 6.5°，展開後是 10.3°。
->
-> **v0.6 修改：** 可展開腳架移到後方左右支撐梁（X 55、X 353，Y 130）；在後方支撐梁兩端與後梁左端、中段各加一顆 TPU 止滑墊（和原本的同款），共 10 顆；之後再把全部止滑墊對齊成格子，共 11 顆。
->
-> **v0.5 修改：** 在 F1–F12 左右兩側的缺口加上櫻花粉上蓋，補齊俯視外形，並遮住插頭與線材；上蓋各嵌一片奶白色櫻花徽章。
->
-> **v0.4 修改：** 拿掉所有固定線材的零件（Muse 導線槽、後方集線器、扣蓋、線材專用梁）；F1–F12 支撐塊從實心改為鏤空骨架；可展開腳架移到主鍵盤下方第 2 根橫梁（後梁）。
->
-> **v0.3 修改：** Muse65 改用直插 USB-C。線材從接口垂直往後走，從功能列下方穿出，只往下彎、不做水平轉彎，再進入獨立的直線導線槽。
->
-> **v0.2 修改：** 功能列下緣改為貼齊 Muse65 後側；集線槽加上往後延伸的直線導向段與槽口倒角；底部加上可展開腳架與 TPU 防滑墊。
->
-> **這是概念版本。** 多項關鍵尺寸目前是 ASSUMED（暫定值），模型**尚未經實體裝配驗證，也還不能直接正式列印**。
-
-## 檔案
-
-| 檔案 | 內容 |
+| File | Contents |
 |---|---|
-| `build_model.py` | 參數化建模腳本（Blender 5.3）。所有尺寸都在檔案開頭，改完重跑即可重建整個模型 |
-| `render_views.py` | 輸出正面、俯視、側面、底部、透視、爆炸圖、走線圖，以及腳架展開的側視與底視圖 |
-| `keyboard_skeleton_concept.blend` | Blender 場景檔 |
-| `stl/*.stl` | 各零件 STL（單位 mm） |
-| `renders/*.png` | 渲染圖 |
-| `parameters.json` | 所有參數與狀態標記（KNOWN／ASSUMED／UNKNOWN／DESIGN／DERIVED） |
-| `check_report.json` | 自動檢查結果 |
+| `build_model.py` | Parametric modeling script (Blender 5.3). All dimensions are at the top of the file; re-run it to rebuild the whole model |
+| `render_views.py` | Renders front, top, side, bottom, perspective, exploded, and cable-routing views, plus kickstand side and bottom views |
+| `make_print_plates.py` | Orients and lays out the printed parts into print plates (`PRINT_SET` = `plates` / `ready3` / `testkit`) |
+| `mesh_check.py` | Mesh integrity check and lossless repair (degenerate faces, duplicate vertices, non-manifold, watertightness, volume) |
+| `keyboard_skeleton_concept.blend` | Blender scene |
+| `stl/*.stl` | Individual part STLs (units: mm) |
+| `print_plates/`, `print_ready/`, `test_kit/` | Ready-to-slice plates (see below) |
+| `renders/*.png` | Renders |
+| `parameters.json` | All parameters with status tags (KNOWN / ASSUMED / UNKNOWN / DESIGN / DERIVED) |
+| `check_report.json` | Automated check results |
+| `代工列印說明.md` | Print-shop instructions and test-fit checklist (Traditional Chinese) |
 
-重建方式（在 Blender 的 Python 主控台執行）：
+**Rebuild** (in Blender's Python console):
+
 ```python
-p = r"<repo 路徑>/build_model.py"
+p = r"<repo path>/build_model.py"
 exec(open(p, encoding="utf-8").read(), {"__file__": p, "__name__": "__main__"})
 ```
 
-**尚未交付：** STEP 組裝檔、3MF 列印檔、FreeCAD／CadQuery 原始檔。Blender 不能原生輸出 STEP；等關鍵尺寸實測後，再把模型移植到 CadQuery，一併產出這三項。
+Run `render_views.py` and `make_print_plates.py` the same way, after `build_model.py`. For `make_print_plates.py`, also put `"PRINT_SET": "ready3"` (or `"testkit"`) in the dict.
 
-## 布局（座標原點為 Muse65 前左下角；X 向右、Y 向後）
+> After every rebuild, the STLs are re-exported with their raw names. Run `mesh_check.py` again to produce the `_repaired` versions.
 
-- **打字傾角：三把都是 6.5°**（腳架收起時）。
-- **Muse65**：X 0–310，Y 0–112，原生 6.5°。外殼前緣 19 mm，後緣 31.76 mm（由 6.5° 推算）。放在骨架上後，外殼底面高 Z 5.2。
-  - 側面剖面已由使用者確認：前 19 mm、後 31.76 mm、深 112 mm，底面平。
-  - **外殼分兩段**：上段是深色頂框，維持外框尺寸 310 × 112；下段是淺色下殼，四周往內縮 **1.5 mm**（ASSUMED，照片量不出）。上框高度暫定 10 mm（ASSUMED）。
-  - 所有 Muse65 限位件都只碰外殼最下面 3 mm，也就是內縮的下殼。所以限位件已改成對齊下殼表面，不是外框。
-- **F20**：X 313–393（間距 3 mm），前下緣與 Muse65 前緣對齊。
-  - F20 原生約 5.8°，骨架補 0.7° 成 6.5°。鍵帽面比 Muse65 高 2.1 mm：F20 鍵帽本身較高，已經壓到外殼底與骨架只剩 1 mm 間隙，無法再降。
-  - 四顆腳墊坐在骨架墊座上的 TPU 杯；只補 0.7°，前面上緣幾乎不前傾。
-- **功能鍵盤**：X 36.98–292.07，以標準全尺寸 F1–F12（2u–15u）的中心定位。
-  - 原生是平的，由支撐骨架的 6.5° 斜面頂面墊成同角度。
-  - 外殼前上緣離 Muse65 後側 1 mm；因為傾斜，前下緣離 3 mm（Y 115.0）。
-  - 前下緣高 Z 19.0。
-- **骨架離桌面**：TPU 止滑墊凸出 2 mm，所以骨架底面比桌面高 2 mm。以下 Z 值都從骨架底面量起。
-- **整體外形**：400.2 × 149.2 mm，離桌面最高 51.9 mm（不含往後延伸的線材）。
+**Not delivered yet:** STEP assembly, 3MF print files, and FreeCAD / CadQuery source. Blender cannot export STEP natively. Once the key dimensions are measured, the model will be ported to CadQuery to produce all three.
 
-### 功能列高度說明
-功能列直接壓在 Muse65 後側的 USB 插頭上方，所以它的前下緣必須高過插頭禁區（Z 18.7，依 ASSUMED 接口高度）。結果是功能列鍵帽頂面雖然也是 6.5°，但比 Muse65 鍵帽斜面往後延伸的位置高 **3.1 mm**（中心處 Z 49.2 對 46.1）。如果實測後 Muse65 的接口比較低，或接口不在功能列正下方，這個高度差就能縮小。
+## Layout
 
-**插拔 Muse65 的 USB：** 直插插頭位在功能列正下方，插拔方向是前後向。可以從功能列後方伸手，把插頭沿著線材方向推入或拉出；也可以先把功能列往上取下。
+The origin is the front-left-bottom corner of the Muse65. X points right, Y points back (away from the user), Z points up.
 
-## 骨架結構
+- **Typing tilt: 6.5° for all three boards** (kickstand folded).
+- **Muse65:** X 0–310, Y 0–112, native 6.5°.
+  - Case is 19 mm at the front and 31.76 mm at the rear; the case bottom sits at Z 5.2 on the skeleton.
+  - The case has two tiers: a dark top frame (310 × 112), and a light lower shell inset by **1.5 mm** (ASSUMED).
+  - All Muse65 retainers touch only the bottom 3 mm of the case, which is the inset lower shell.
+- **F20:** X 313–393 (3 mm gap). Its front-bottom edge aligns with the Muse65 front.
+  - Its native tilt is about 5.8°; the skeleton adds 0.7° to reach 6.5°.
+  - Its keycap surface sits 2.1 mm higher than the Muse65's, because its keycaps are taller and the case cannot go lower.
+- **F-row (F1–F12):** X 36.98–292.07, centered on a standard full-size F-row.
+  - It is flat natively; a 6.5° sloped support brings it to the same angle.
+  - Its front edge is 1 mm behind the Muse65.
+- **Ground clearance:** the TPU anti-slip pads protrude 2 mm. All Z values below are measured from the skeleton bottom.
+- **Overall:** 400.2 × 149.2 mm; up to 51.9 mm above the desk (excluding cables).
 
-- **兩段式 PETG 框架**：在 X = 200 處對接（縫 0.2 mm），前梁、後梁各用一組上下夾扣件固定，接縫在底部，外面看不到。骨架底面全平（最低點 z = 0），可直接平放列印。
-- **上下夾扣件 `JointClamp_{Front,Rear}_{Top,Bottom}`**（PETG，共 4 件）：
-  - 骨架對接處上、下各挖 30 × 14 × 1 mm 凹槽（兩段各一半），中間剩 1.5 mm。
-  - 下板 30 × 14 × 1.5 mm，帶 4 支 Ø2.4 開口卡扣銷（銷頭 Ø3.0、高 0.6，中間開 0.8 mm 縫可捏合），由下往上穿過骨架。
-  - 上板 30 × 14 × 1.5 mm，4 個 Ø2.6 孔，頂面有 Ø3.3 × 0.6 沉孔，銷頭卡進去後與上板頂面齊平。
-  - 上下板各凸出骨架 0.5 mm：上板離 Muse65 底 1.2 mm，下板離桌面 1.5 mm。
-  - **拆卸**：用尖嘴鉗捏合銷頭（或細一字起子從上方把銷頭壓扁往下推），再把上板抬起。
-  - 列印：下板平放、銷朝上；上板沉孔朝上。銷很細，建議 0.4 mm 噴嘴、慢速、100% 填充。
-  - `Frame_Left`：218.6 × 147.3 mm
-  - `Frame_Right`：196.6 × 147.3 mm
-  - 兩段都在暫定的 256 mm 平台範圍內。
-- **橫向承重梁**：前梁 Y 8–26，後梁 Y 90–108；寬 18 mm、厚 3.5 mm。
-- **縱向梁**（寬 16 mm）：
-  - X 55：左臂，同時支撐功能鍵盤
-  - X 155：中梁（Y −3.6–108）
-  - X 272：右臂，同時支撐功能鍵盤
-  - X 353：F20 縱梁（Y −3.6–108），也是右腳架位置
-- **腳墊凹槽**：裡面放 TPU 杯，原廠腳墊坐在杯裡。**這是唯一的受力點。**
-  - Muse65：4 個長條凹槽深 1 mm，對應原廠長條止滑墊。硬質件距離外殼底面最少 1.7 mm，凸起區（配重／玻璃）不受力。
-  - F20：四顆 Ø9 腳墊各有一個從骨架底面起的圓形墊座；後腳墊座只高出梁 0.6 mm（補 0.7°）。硬質件距離 F20 外殼底面最少 1.0 mm。
-- **功能鍵盤支撐骨架**：左右各一，由左臂、右臂往後延伸撐起。頂面、TPU 承托墊和端面擋邊都是 6.5° 斜面。不是實心塊，而是鏤空框架：頂板 4 mm、底部橫桿 5 mm、四角立柱 4 mm，左右和前後都開貫穿窗。頂板上有 TPU 承托墊。後側與兩端有 3 mm 高的低位擋邊，內側有 TPU 襯墊；右端的擋邊高度低於 USB 插頭。前側沒有擋邊（功能列直接貼齊 Muse65）。骨架的前框同時當作 Muse65 的後側限位：前面伸到 Y 112.1，進到 Muse65 上框正下方，貼住內縮下殼的後表面（Y 110.5），只接觸下緣 3 mm，中間夾 TPU 襯墊（`MuseRearStop_*`）。
-- **低位限位扣**：共 8 個（Muse65 左側前後各 1、前側左右各 1（X 16／294，與前腳墊同位置）；F20 右側 2、前側左右各 1（X 321／385，與前腳墊同位置））。前扣下方由前梁往前長出承托耳片。Muse65 的扣件往內移 1.5 mm，貼住下殼，位於上框外凸部分的正下方。每個扣件每個 12 × 2 mm，只碰到外殼下緣 3 mm，內側有 1.2 mm TPU 襯墊，與外殼保留 0.4 mm 間隙。
+**F-row height:** the F-row sits directly above the Muse65 rear USB plug, so its front-bottom edge must clear the plug keep-out (Z 18.7, based on an ASSUMED port height). As a result, its keycap plane is **3.1 mm** above the extended Muse65 keycap plane. A lower measured port would reduce this.
 
-- **TPU 止滑墊**：11 顆，每顆 Ø9 mm，全部同一款 TPU 95A，凸出 2 mm。直接壓入骨架底面的凹槽，不用背膠。
-  - 排成整齊的格子：直列在 X 12、155、272、385；橫排在 Y 17（前梁）、Y 99（後梁）、Y 134.7（後方支撐梁）。
-  - 前梁、後梁各 4 顆。後方支撐梁 3 顆，X 155 那裡沒有梁，所以沒有墊。
-- **兩段式可展開腳架**（樣式參考使用者鍵盤的巢狀腳架）：左右各一組，裝在後方左右支撐梁（X 55、X 353）。每組由 **U 形外框腳**＋套在裡面的**實心內腳**組成，共用一根 Ø3 PETG 列印插銷（圓帽＋開口倒鉤，穿過收納座兩側壁後勾住外側；捏合倒鉤可拆），可各自翻開。左腳架的收納座埋在 F1–F12 支撐骨架裡，插銷由支撐骨架左端的通道插入（拆左上蓋即可操作）。
-  - **方向**：鉸鏈在收納座**後端**（Y 136.2），收起時尖端朝**前**；展開時尖端往下翻，轉 100° 停住：腳略往後傾，與骨架底面的**銳角 80° 在後側**，著地點約在鉸鏈正下方偏後。
-  - 收起：兩支都平躺在往上凸的收納座裡（Y 116.4–141.4，前端伸到 F20 後下倒角下方、仍留約 4 mm，頂面 8.3 mm，凹槽由底面開口），最低點仍高於骨架底面 0.25 mm；骨架底面保持全平。三把鍵盤都是 6.5°。
-  - **第一段（只翻內腳）**：內腳 12.2 × 12.3 × 3 mm，加高 7.5 mm → 打字角度約 **10.1°**。
-  - **第二段（翻外框）**：外框 18 × 16.2 × 3 mm（側邊 2.5、尖端橫桿 1.5），加高 11.3 mm → 約 **11.9°**。受收納座長度限制（前面是 F20、後面是右上蓋裙邊），沒有做到參考鍵盤的 12–15°。
-  - **止滑條**：兩支腳尖端各套一條米色 TPU 止滑條（U 形，兩側 0.8）。底面依各段展開姿態斜切補償（腳 10° 後傾 + 整組抬起的 3.6°／5.4°），展開後**整面平貼桌面**；最薄處 0.8 mm。
-  - **擋止**：鉸鏈下後方有一個扇形「擋止凸耳」，收納座鉸鏈後方上半留一個台階。轉到 100°（後側銳角 80°）時，凸耳的平面剛好水平頂住台階底面（面對面、正向受力），轉不過去；收起時凸耳在下方，不會碰到。
-  - **卡點**：外框兩側凸點卡收納座側壁凹坑（收起／展開）；內腳兩側凸點只在「兩支都收起」時卡在外框側邊內面（鉸鏈周圍空間不足以做三段卡點）。凸點比間隙多 0.1 mm，太緊或太鬆調 `kickstand_detent` 的 `bump_h`。
+**Muse65 USB:** the straight plug sits under the F-row and plugs in front-to-back. Reach in from behind the F-row, or lift the F-row off first.
 
-## 俯視補齊與裝飾
+## Skeleton structure
 
-> 原始規格寫「不得為填補空間而增加無功能裝飾件」。v0.5 依使用者明確要求加入上蓋。上蓋同時負責遮住插頭與線材；v1.0 起已無純裝飾件。
+- **Two-piece PETG frame**, butt-jointed at X = 200 with a 0.2 mm seam. The bottom is fully flat and prints without supports.
+- **Joint clamps `JointClamp_{Front,Rear}_{Top,Bottom}`** (4 parts, PETG), one set on the front beam and one on the rear beam:
+  - **Bottom plate:** 30 × 14 × 1.5 mm with four Ø2.4 split snap pins (head Ø3.0).
+  - **Top plate:** four Ø2.6 holes with Ø3.3 counterbores. The pin heads click in flush with the top surface.
+  - **Removal:** pinch the pin heads with needle-nose pliers.
+- **Beams:**
+  - Cross beams 18 mm wide × 3.5 mm thick (front Y 8–26, rear Y 90–108).
+  - Longitudinal beams 16 mm wide at X 55, 155, 272 and 353.
+- **Foot cups:** each keyboard's own feet sit in TPU cups placed in recesses in the frame. **These are the only load points.**
+  - Rigid parts stay at least 1.7 mm below the Muse65 case and 1.0 mm below the F20 case.
+- **F-row supports:** open lattice frames with a 6.5° sloped top, TPU bearing pads, and low side walls with TPU liners.
+  - The front of the support also acts as the Muse65 rear stop, with a TPU liner (`MuseRearStop_*`).
+- **Low retaining clips:** 8 in total, printed as part of the frame.
+  - Muse65: 2 on the left side and 2 on the front.
+  - F20: 2 on the right side and 2 on the front.
+  - Each touches only the bottom 3 mm of the case, through a 1.2 mm TPU liner with a 0.4 mm gap.
+- **Anti-slip pads:** 11 × Ø9 mm, protruding 2 mm, pressed into recesses in the frame bottom (no adhesive). They are on a grid at X 12 / 155 / 272 / 385 and Y 17 / 99 / 134.7.
+- **Two-stage nested kickstand:** one on each side, at X 55 and X 353. Each is a **U-frame leg** with a **solid inner leg** nested inside, sharing one printed Ø3 PETG pin.
+  - **Direction:** the hinge is at the rear (Y 136.2), and the tip points forward when folded. Deployed, each leg rotates 100°, leaving an **80° acute angle at the rear**.
+  - **Folded:** both legs lie flat in a raised pocket, and the frame bottom stays flat. All three boards are at 6.5°.
+  - **Stage 1 (inner leg only):** about **10.1°**.
+  - **Stage 2 (U-frame):** about **11.9°**.
+  - **Anti-slip strips:** beige TPU, bevel-compensated so the whole face sits flat on the desk when deployed.
+  - **Stop:** a sector lug below the hinge bears flat against a step in the pocket at 100°.
+  - **Detents:** bumps on the U-frame click into dimples in the pocket at both positions. The inner leg detents only in the folded position. Tune `bump_h` in `kickstand_detent` if they are too tight or too loose.
 
-- **左上蓋 `TopCover_Left`**：40 × 31 mm，填補 F1–F12 左側（標準全尺寸 Esc 的位置）。朝 Muse65 的前裙板已移除，只留左側與後側裙邊。
-- **右上蓋 `TopCover_Right`**：104 × 31 mm，呈 L 形，填補 F1–F12 右側到 F20 後方的區域。它同時遮住功能鍵盤的 90° 插頭，以及 F20 插頭與兩條線材的起點。
-- **外形與顏色**：兩片上蓋都是櫻花粉 PETG。頂面和功能列外殼頂面在同一個 6.5° 斜面上，從正上方看，整組鍵盤是一個完整的矩形。頂面無圖案。
-- **結構**：上蓋是薄殼，頂板 2 mm，只有外側有裙邊。裙邊立在新加的支撐梁上（左右各一段，位於 Y 125.7–143.7）。
-- **不碰到其他零件**：
-  - 靠功能列那側不做裙邊，以避開 F1–F12 支撐骨架。
-  - 右上蓋後裙邊的線材缺口從下往上開，上蓋可以直接往上取下，不用拔線。
-  - 藍線（功能鍵盤線）缺口往 +X 多開 6 mm（`FN_NOTCH_EXTRA`），缺口邊緣離線材中心 13 mm，線材有足夠空間往下彎。
-- **固定方式（v1.10）**：每片上蓋裙邊底部內側有 2 個小墊塊，各埋一顆 Ø5 × 2 mm 釹磁鐵；骨架梁上對應位置也埋一顆，凸出 0.9 mm 卡進墊塊底部凹孔定位，互相吸住。拿起整組鍵盤上蓋不會掉，直接往上拔就能取下，不用工具。裝磁鐵前先把兩顆吸在一起確認方向（上蓋那顆和骨架那顆要互相吸）。
-- **插拔功能鍵盤的 USB** 前，要先取下右上蓋。
+## Top covers
 
-## USB 走線
+- **`TopCover_Left`** (40 × 31 mm) fills the space left of the F-row.
+- **`TopCover_Right`** (104 × 31 mm, L-shaped) fills from the right of the F-row to behind the F20. It also hides the F-row's 90° plug and the start of the F20 and F-row cables.
+- **Look:** both are sakura-pink PETG. Their plain top surfaces lie on the same 6.5° plane as the F-row case, so from above the whole setup reads as one rectangle.
+- **Shell:** 2 mm top with outer skirts only. The skirts rest on support beams.
+- **Cable notches** open from below, so the covers lift straight off without unplugging anything.
+- **Retention (v1.10):** each cover has 2 magnet pads, described in the changelog. Lifting the whole setup keeps the covers on; pulling straight up removes them, no tools needed.
+  - Pair the magnets before gluing, so that each cover magnet attracts its frame magnet.
+- **Remove the right cover** before plugging or unplugging the F-row USB.
 
-| 線材 | 接頭 | 路徑 |
+## USB routing
+
+| Cable | Connector | Path |
 |---|---|---|
-| Muse65（綠） | 後側直插 USB-C | 在 X 155 從接口垂直往後直走，從功能列下方穿出，再以兩段 R15 圓弧往下到桌面 |
-| 功能鍵盤（藍） | 右側 90° USB-C（往後出線） | 在 X 299 往後，以兩段 R15 圓弧往下到桌面 |
-| F20（橙） | 後側靠左直插 | 在 X 324 往後，以兩段 R15 圓弧往下到桌面 |
+| Muse65 (green) | Rear straight USB-C | Straight back at X 155, out under the F-row, then down to the desk in two R15 arcs |
+| F-row (blue) | Right-side 90° USB-C (exits rearward) | Back at X 299, then down in two R15 arcs |
+| F20 (orange) | Rear-left straight | Back at X 324, then down in two R15 arcs |
 
-- **骨架不固定線材。** 沒有線槽、集線器或扣蓋，三條線離開接口後垂直於鍵盤往後走，自然垂到桌面。
-- **三條線都沒有水平轉彎。** 功能鍵盤的線向右插入，轉向後方的這一下由 90° 插頭本身完成，線材不需要彎。
-- 三條線的路徑都避開骨架，不會壓在梁上。
-- 三個接頭都建了紅色半透明的禁區（Keep-out），範圍包含插頭本體、應力消除段和插拔路徑。
+- **The skeleton does not hold any cables.** There are no channels, hubs or covers for them.
+- **No cable bends sideways.** The F-row's turn to the rear is made by the 90° plug itself.
+- No cable presses on a beam.
+- Every connector has a red translucent keep-out zone covering the plug body, the strain relief and the insertion path.
 
-> 功能鍵盤 USB 位置：**右側**（已確認，同附圖）。
+## Automated checks (based on ASSUMED dimensions)
 
-## 自動檢查結果（依 ASSUMED 尺寸計算）
-
-| 項目 | 結果 |
+| Check | Result |
 |---|---|
-| 外殼／鍵帽 vs 骨架干涉 | 無。只有設計上的接觸：腳墊對 TPU 杯、功能鍵盤對 TPU 承托墊 |
-| USB 禁區 vs 骨架／其他鍵盤 | 無干涉 |
-| 線材 vs 骨架／鍵盤 | 無干涉。最小彎曲半徑 R15（暫定）|
-| 獨立拆卸（外殼投影往上掃掠 100 mm） | 三把鍵盤都沒有阻擋，可以直接往上取出。取出前要先拔 USB |
-| 鍵帽行程 | 骨架最高點不超過各外殼底面以上 3 mm，鍵帽上方沒有任何零件 |
-| 玻璃背板間隙 | 硬質件與外殼底面最少 1.7 mm |
-| 高度匹配 | F20 鍵帽面比 Muse65 高 2.1 mm（F20 鍵帽本身較高）；功能列比 Muse 斜面延伸高 3.1 mm。離桌面：Muse 鍵帽頂（前／後）34.4／45.2，功能列中心 51.2 |
-| 傾角 | 腳架收起：三把都是 6.5°（Muse 原生；F20 原生 5.8° 由骨架補 0.7°；功能列由骨架墊成）。腳架第一段：約 10.1°；第二段：約 11.9°（後側銳角 80°，止滑條整面貼地） |
-| 桌面接觸 | 腳架收起時，只有 TPU 止滑墊碰桌面；鉸鏈筒底部離桌面 2.3 mm |
-| 列印平台 | 所有零件 ≤ 256 mm |
-| 流形 | 所有列印件 0 條非流形邊 |
+| Case / keycaps vs skeleton | No interference. The only contacts are the designed ones: feet on TPU cups, F-row on TPU pads |
+| USB keep-outs vs skeleton / other boards | No interference |
+| Cables vs skeleton / boards | No interference. Minimum bend radius R15 (assumed) |
+| Independent removal (case footprint swept up 100 mm) | All three boards lift straight out. Unplug USB first |
+| Key travel | Nothing above the keycaps |
+| Tilt | Folded: 6.5° for all three. Stage 1: about 10.1°. Stage 2: about 11.9° |
+| Desk contact | Only the TPU pads touch the desk when folded |
+| Print bed | All parts ≤ 256 mm (frame split into two halves) |
+| Manifold | 0 non-manifold edges on all printed parts |
 
-**已知風險：** 夾扣件的卡扣銷只有 Ø2.4，反覆拆裝可能斷；接縫處骨架剩 1.5 mm，靠上下板補強。硬質件離 Muse65 底最少 1.2 mm（夾扣上板處）。
+**Known risks:**
+- The Ø2.4 clamp pins may break after repeated assembly.
+- The frame is only 1.5 mm thick at the joint and relies on the clamp plates for strength.
 
-**尚未評估：** 打字與遊戲時的受力（目前只靠腳墊杯和限位扣定位，還沒做有限元素分析）、PETG 支撐塊實心造成的耗材量與列印時間。
+**Not evaluated yet:**
+- Typing and gaming loads (no FEA).
+- Magnet pull strength.
+- The real fit of any tolerance before a test print.
 
-## 零件清單
+## Parts list
 
-| 零件 | 數量 | 材質 |
+| Part | Qty | Material |
 |---|---|---|
-| Frame_Left、Frame_Right | 各 1 | PETG |
-| Clip（限位扣扣牆） | 8（併入骨架，不另印） | PETG |
-| Clip Liner（限位扣襯墊） | 8 | TPU 95A |
-| MuseRearStop（Muse65 後側限位襯墊） | 2 | TPU 95A |
-| 止滑墊（購買矽膠板裁切，見下方；或印 AntiSlipPad TPU 版） | 11 | 矽膠 |
-| KickstandOuter／KickstandInner（兩段式腳架外框／內腳） | 各 2 | PETG |
-| KickstandStrip（腳架止滑條，米色） | 4 | TPU 95A |
-| TopCover_Left、TopCover_Right（上蓋） | 各 1 | PETG（櫻花粉） |
-| 上蓋磁鐵（購買，釹磁鐵 Ø5 × 2 mm） | 8 | 釹磁鐵 |
-| KickPin（腳架插銷，Ø3 PETG） | 2（建議多印備用） | PETG |
-| JointClamp 上板／下板 | 各 2 | PETG |
-| FootCup（腳墊杯） | 8 | TPU 95A |
-| FnPad（功能鍵盤承托墊） | 2 | TPU 95A |
-| FnLiner（功能鍵盤擋邊襯墊） | 4 | TPU 95A |
-| 試裝套件（`test_kit/`，取代舊的 TestCoupon） | PETG 9 + TPU 5 | PETG／TPU |
+| Frame_Left, Frame_Right | 1 each | PETG |
+| Clip walls | 8 (part of the frame) | PETG |
+| Clip liners | 8 | TPU 95A |
+| MuseRearStop (Muse65 rear-stop liner) | 2 | TPU 95A |
+| Anti-slip pads (cut from silicone sheet, or print AntiSlipPad in TPU) | 11 | Silicone |
+| KickstandOuter / KickstandInner | 2 each | PETG |
+| KickstandStrip (beige) | 4 | TPU 95A |
+| TopCover_Left, TopCover_Right | 1 each | PETG (sakura pink) |
+| Cover magnets (buy: neodymium Ø5 × 2 mm, N35+) | 8 | Neodymium |
+| KickPin (Ø3 PETG) | 2 (print spares) | PETG |
+| JointClamp top / bottom plates | 2 each | PETG |
+| FootCup | 8 | TPU 95A |
+| FnPad (F-row bearing pad) | 2 | TPU 95A |
+| FnLiner (F-row wall liner) | 4 | TPU 95A |
+| Test kit (`test_kit/`) | PETG 9 + TPU 5 | PETG / TPU |
 
-## 組裝與拆卸
+## Assembly and removal
 
-1. 先印 `test_kit/` 試裝套件，確認接縫夾扣、腳架、腳墊杯凹槽與止滑墊凹槽的鬆緊（見 `代工列印說明.md`）。
-2. 兩段框架對接，下板由下往上插入、蓋上上板壓到銷頭卡住。
-3. 止滑墊壓入骨架底面凹槽；腳架放入收納座，穿入銷。
-4. TPU 杯放入凹槽；限位扣插入梁端，襯墊嵌在扣件內側。
-5. 放上 Muse65 和 F20，插上這兩把的 USB 線。
-6. 放上功能鍵盤，插上它的 USB 線。
-7. 磁鐵用少量瞬間膠裝進上蓋裙邊墊塊的磁鐵槽與骨架梁頂淺槽（先配對確認互吸；骨架那顆會凸出 0.9 mm，屬正常），再蓋上左右上蓋。
+1. Print the `test_kit/` first and check the fit of the joint clamp, the kickstand, the foot-cup recesses and the pad recesses.
+2. Butt the two frame halves together. Insert the bottom clamp plates from below and press the top plates down until the pin heads click.
+3. Press the anti-slip pads into the frame bottom. Put the kickstands in their pockets and insert the pins.
+4. Place the TPU foot cups in their recesses, and fit the liners inside the clips.
+5. Place the Muse65 and the F20, then plug in their USB cables.
+6. Place the F-row, then plug in its USB cable.
+7. Glue the magnets into the cover pads and the frame pockets with a little CA glue, then put the covers on.
+   - Pair each cover magnet with its frame magnet first, to check the orientation.
+   - The frame magnet protrudes 0.9 mm; this is intended.
 
-**拆卸：** 先拔該鍵盤的 USB，再直接往上取出。三把鍵盤彼此不互鎖，都可以單獨拆下。唯一例外是 Muse65 的 USB 插頭在功能列下方，要從後方伸手拔，或先取下功能列再拔。
+**Removal:** unplug a board's USB, then lift it straight out. The three boards do not interlock and each can be removed alone. The one exception is the Muse65 USB plug: it sits under the F-row, so reach in from behind or lift the F-row off first.
 
-## 待實測尺寸（優先順序由高到低）
+## Dimensions still to measure (highest priority first)
 
-1. **Muse65**：上下兩段的內縮深度（目前暫定 1.5 mm）、上框高度（暫定 10 mm），以及四周內縮深度是否都相同；止滑墊厚度（未知，暫定 1.5 mm）；底部凸起與止滑墊尺寸（目前是照片推估值）；凸起外側斜面角度（6.3/60 ≈ 6.0°，若和頂面同為 6.5°，凸起後緣應為 6.84 mm）；USB 的橫向位置與高度（暫定中心離底 9 mm，後表面下緣被斜面抬到 7.23 mm，接口只剩 0.17 mm 餘裕，必須實測）
-2. **F20**：腳墊厚度、腳墊確切位置（目前由圖比例推估約 8 mm）、USB 高度（暫定離底 15 mm）、前後倒角與側面凹槽實際尺寸
-3. **功能鍵盤**：底部形狀（有沒有腳墊）、USB 接口高度（原廠規格圖 USB 在左端；外形 255.1×27.1×28.5 已和規格圖核對。因前後無高低差，旋轉 180° 使用，USB 在右側）
-4. **實際使用的 USB-C 線**：Muse65 用直插線（插頭長度、高度）；功能鍵盤用 90° 線（頭部尺寸、出線方向）。兩條都要量線徑和最小彎曲半徑
-5. **印表機**：列印平台尺寸
+1. **Muse65:**
+   - Tier inset depth (currently 1.5 mm) and top-frame height (currently 10 mm).
+   - Foot thickness.
+   - Underside bump and foot sizes (estimated from photos).
+   - USB lateral position and height. The current margin is only 0.17 mm, so this must be measured.
+2. **F20:** foot thickness and position, USB height, and the actual bevel and side-groove dimensions.
+3. **F-row:** underside shape and USB height.
+4. **The actual USB-C cables:** plug length and height, cable diameter, and minimum bend radius.
+5. **Printer:** bed size (256 × 256 mm assumed).
 
-## 止滑墊採購
+## Anti-slip pads (buying instead of printing)
 
-骨架底面有 11 個止滑墊凹槽：Ø9.4 mm、深 1 mm；止滑墊要凸出骨架底面 2 mm。
+The frame has 11 recesses, Ø9.4 × 1 mm deep. Each pad should protrude 2 mm.
 
-- **買**：矽膠板（或天然橡膠／SBR 防滑橡膠板），**厚 3 mm**，硬度約 40–60A，黑色。一小片 A5 以上就夠。
-- **工具**：Ø10 mm 空心沖（皮革打孔器）。
-- **裁切**：沖成 **Ø10 × 3 mm 圓片，共 11 片**（建議多沖幾片備用）。
-- **安裝**：直接壓進 Ø9.4 凹槽（圓片比凹槽大 0.6 mm，靠彈性夾緊），1 mm 在槽內、2 mm 凸出。太鬆的話，可在凹槽底（骨架側，不是鍵盤）加一小片雙面膠。
-- 若買不到 3 mm，可用 2.5 mm：凸出變 1.5 mm，鉸鏈筒與夾扣下板仍不碰桌面（下板剩 1.0 mm）。不建議再更薄。
+- **Buy:** 3 mm silicone or rubber sheet, about 40–60A, black. An A5 piece is enough.
+- **Cut:** use a Ø10 mm hollow punch to cut **11 discs of Ø10 × 3 mm** (cut a few spares).
+- **Install:** press each disc into a recess. The 0.6 mm interference holds it in place. If one is loose, add a small piece of double-sided tape at the bottom of the recess.
+- 2.5 mm sheet also works (1.5 mm protrusion). Thinner is not recommended.
 
-鍵盤自己的腳墊杯（`FootCup_*`）仍用 TPU 95A 列印，不用買。
+## Print files
 
-## 列印檔（每盤一個檔案）
+### One file per plate (`print_plates/`)
 
-`print_plates/` 裡每個 STL 就是一整盤，零件已轉好列印方向、排好位置（依 ASSUMED 256 × 256 mm 平台）。拖進切片軟體就能直接切片；切片軟體若問「要不要當成多個零件」，選「是」。
+Parts are already oriented and laid out for a 256 × 256 mm bed (ASSUMED). If the slicer asks whether to load the file as multiple parts, answer yes.
 
-| 檔案 | 材料 | 內容 |
+| File | Material | Contents |
 |---|---|---|
-| `Plate1_PETG_Frame_Left_repaired.stl` | PETG | 左段骨架 |
-| `Plate2_PETG_Frame_Right_repaired.stl` | PETG | 右段骨架 |
-| `Plate3_PETG_Covers_Clips_Clamps_Kickstands_repaired.stl` | PETG | 2 片上蓋（頂面朝下）、8 個限位扣、4 片夾扣板、2 支腳架 |
-| `Plate4_TPU_FootCups_Liners_Pads.stl` | TPU 95A | 腳墊杯、限位扣襯墊、F1–F12 承托墊與襯墊 |
-| `Plate5_TPU_AntiSlipPads_optional.stl` | TPU 95A | 11 顆止滑墊（若改買矽膠片就不用印） |
+| `Plate1_PETG_Frame_Left_repaired.stl` | PETG | Left frame |
+| `Plate2_PETG_Frame_Right_repaired.stl` | PETG | Right frame |
+| `Plate3_PETG_Covers_Clips_Clamps_Kickstands_repaired.stl` | PETG | 2 covers (top face down), clamp plates, kickstands, pins |
+| `Plate4_TPU_FootCups_Liners_Pads.stl` | TPU 95A | Foot cups, clip liners, F-row pads and liners |
+| `Plate5_TPU_AntiSlipPads_optional.stl` | TPU 95A | 11 anti-slip pads (skip if you buy silicone) |
 
-先印 `test_kit/` 試裝套件確認公差。排版由 `make_print_plates.py` 產生（在 Blender 內、跑完 `build_model.py` 後執行）。
+### Compact set, 3 files (`print_ready/`)
 
-## 精簡版列印檔（3 個檔）
-
-`print_ready/` 只有 3 個檔，零件都已轉好列印方向：
-
-| 檔案 | 材料 | 內容 |
+| File | Material | Contents |
 |---|---|---|
-| `1_止滑墊_TPU.stl` | TPU 95A | 所有軟件：骨架底部止滑墊 11 顆、鍵盤腳墊杯、限位扣襯墊、F1–F12 承托墊與襯墊、腳架止滑條（若止滑墊改買矽膠片，在切片軟體刪掉那 11 顆圓片即可） |
-| `2_骨架主體_PETG_repaired.stl` | PETG | 左右兩段骨架（合計 205 × 305 mm，**超過 256 平台**：匯入後「拆分為物件」，把其中一段移到第 2 盤） |
-| `3_其他部件_PETG_repaired.stl` | PETG | 上蓋 2、限位扣 8、夾扣板 4、腳架外框與內腳 4 |
+| `1_止滑墊_TPU.stl` | TPU 95A | All soft parts: anti-slip pads, foot cups, liners, F-row pads, kickstand strips |
+| `2_骨架主體_PETG_repaired.stl` | PETG | Both frame halves. Together they are 205 × 305 mm, **larger than a 256 bed**: split the file into objects and move one half to a second plate |
+| `3_其他部件_PETG_repaired.stl` | PETG | Covers, clamp plates, kickstand legs, pins |
 
-由 `make_print_plates.py` 以 `PRINT_SET = "ready3"` 產生。
+### Test kit (`test_kit/`)
 
-## 試裝套件
+The test kit is cut directly from the final parts, so it has the same tolerances.
 
-`test_kit/` 由 `make_print_plates.py`（`PRINT_SET = "testkit"`）從正式件直接切出，公差與正式件相同：
+- **PETG:**
+  - Frame joint pieces and clamp plates.
+  - Right kickstand pocket with its U-frame and inner leg.
+  - Muse65 foot-cup and pad recesses.
+  - F20 foot-cup recess.
+  - An integrated clip sample.
+- **TPU:** Muse65 and F20 foot cups, an anti-slip pad, a clip liner, and two kickstand strips.
 
-- PETG：A 骨架接縫左右兩塊、夾扣上下板、B 右腳架收納座、外框腳、內腳、C Muse 長條腳墊杯凹槽＋止滑墊凹槽、D F20 圓形腳墊杯凹槽。
-- TPU：Muse 腳墊杯、F20 腳墊杯、止滑墊、兩條腳架止滑條。
+The print-shop instructions and test-fit checklist are in [`代工列印說明.md`](代工列印說明.md) (Traditional Chinese).
 
-給代工的說明與試裝檢查表在 `代工列印說明.md`。
+## License
 
-## 授權
+This project (scripts, models, STLs, renders and documentation) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See `LICENSE` for the full text.
 
-本專案（腳本、模型、STL、渲染圖、文件）採用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授權，全文見 `LICENSE`：
+- **You may** download, print, modify and share it.
+- **You must** give credit, and share any modified version under the same license.
+- **You may not** use it commercially, for example by selling prints or model files.
 
-- **可以：** 自由下載、列印、修改、分享。
-- **必須：** 標示出處；改作後的版本要用同樣的授權分享。
-- **不可以：** 用於商業用途（例如販售列印成品或模型檔）。
-
-Muse65、F20 等名稱屬於各自的廠商，本專案只是為這些鍵盤設計的配件，與廠商無關。
+Muse65, F20 and other product names belong to their respective owners. This is an independent accessory project, not affiliated with any of them.

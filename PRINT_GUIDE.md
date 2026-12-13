@@ -1,0 +1,109 @@
+# Keyboard Skeleton — Print-Shop Guide
+
+**English** | [繁體中文](%E4%BB%A3%E5%B7%A5%E5%88%97%E5%8D%B0%E8%AA%AA%E6%98%8E.md)
+
+This is a shared underbody skeleton for three keyboards: a Muse65, an F1–F12 function-key bar, and an F20 numpad.
+
+It is printed in two stages. **Print the test kit first; print the final parts only after the test fit is confirmed.**
+
+---
+
+## Stage 1: Test kit (print this first)
+
+| File | Material | Parts |
+|---|---|---|
+| [`test_kit/1_試裝套件_PETG_repaired.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_repaired.stl) | PETG | 11 |
+| [`test_kit/2_試裝套件_TPU.stl`](test_kit/2_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_TPU.stl) | TPU 95A | 6 |
+
+The test kit is made of small sections cut from the final parts, so its tolerances are exactly the same. Please send the printed kit back for a test fit. **Print Stage 2 only after the fit is confirmed.**
+
+## Stage 2: Final parts
+
+| File | Material | Parts | Notes |
+|---|---|---|---|
+| [`print_ready/1_止滑墊_TPU.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl) | TPU 95A | 39 | Soft parts |
+| [`print_ready/2_骨架主體_PETG_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PETG_repaired.stl) | PETG | 2 | Left and right frame halves (retaining clips are built in). About 205 × 305 mm in total: **print them on two plates** |
+| [`print_ready/3_其他部件_PETG_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PETG_repaired.stl) | PETG | 12 | 2 top covers, 4 clamp plates, 4 kickstand legs, 2 kickstand pins |
+
+---
+
+## Materials and colors
+
+- **PETG:**
+  - Cream white for the frame, clamp plates and kickstands.
+  - **Sakura pink for the 2 top covers.** They are the two largest thin shells in `3_其他部件`.
+- **TPU 95A:**
+  - White is fine.
+  - **Beige for the 4 kickstand anti-slip strips.** White also works if beige is not available.
+
+## Recommended print settings
+
+| Setting | PETG | TPU 95A |
+|---|---|---|
+| Nozzle | 0.4 mm | 0.4 mm |
+| Layer height | 0.2 mm | 0.2 mm |
+| Walls | 3 | 3 |
+| Top / bottom layers | 4 | 4 |
+| Infill | 30% (clamp plates, kickstands, kickstand pins: **100%**) | 100% |
+| Speed | Normal | Slow (about 20–30 mm/s) |
+
+## Orientation and supports
+
+- **The parts are already oriented for printing. Please do not rotate or scale them.**
+- Please **turn off** the slicer's hole / XY size compensation, or tell us the compensation value you use.
+- If the slicer asks whether to split the file into multiple objects, choose **Yes**.
+- **Kickstands** (U-frame and inner leg) print upright, tip down. If the slicer shows overhangs, enable "support on build plate only".
+- **Kickstand pins** (thin Ø3 rods with a round head at one end and a split barb at the other) have a flattened underside and print lying down.
+  - Do not stand them upright.
+  - Please **print 2–3 spares**.
+- No other part needs support.
+
+## Measurements to report (test kit)
+
+Please measure these with calipers and report the actual values. Design values are in parentheses.
+
+1. **Part C** (the piece with the long slot): slot length × width (34.8 × 10.8 mm).
+2. **Part D** (the piece with the round recess): recess diameter (Ø14.8 mm).
+3. **Part C:** small round recess diameter (Ø9.4 mm, for the anti-slip pad).
+4. **Top clamp plate:** diameter of the 4 holes (Ø2.6 mm).
+5. **Bottom clamp plate:** pin diameter (Ø2.4 mm).
+6. **Kickstand pin and part B:**
+   - Pin shaft diameter (Ø3.0 mm), measured away from the flattened side.
+   - Hole diameter in the side walls of the part B pocket (Ø3.2 mm).
+7. **Final parts** (after printing):
+   - Magnet hole in the top-cover skirt pads (Ø5.2 mm, 2.1 mm deep).
+   - Recess under each pad (Ø5.6 mm, 1.0 mm deep).
+   - Shallow magnet pocket on the frame beams (Ø5.2 mm, 1.1 mm deep).
+
+## Hardware (supplied by the owner, or purchased by the print shop)
+
+- **Kickstand hinge:** the kickstand uses **printed pins**, already included in the files. No steel pins are needed.
+- **Anti-slip pads** (if not printed in TPU): 3 mm silicone sheet, punched into 11 discs with a Ø10 mm hollow punch.
+- **8 top-cover magnets:** neodymium Ø5 × 2 mm (N35 or stronger).
+  - One goes in each of the 4 skirt pads on the covers, and one in each of the 4 shallow pockets on the frame beams.
+  - Fix them with a little CA glue.
+  - The frame magnet protrudes 0.9 mm above the beam. This is intended: it locates the cover.
+  - **Before installing, stick the magnets together in pairs, then install each pair as a pair.** This makes sure each cover magnet attracts its frame magnet (opposite poles facing).
+  - No mid-print pause is needed.
+
+---
+
+## (For the owner) Test-fit checklist
+
+| Part | How to test | Expected result |
+|---|---|---|
+| A frame joint (left + right pieces) + top / bottom clamp plates | Align the two pieces, push the bottom plate up from below, press the top plate down | The pin heads click into the top-plate counterbores and cannot be pulled apart. They can be released by pinching the pin heads with needle-nose pliers |
+| B kickstand pocket + U-frame + inner leg + pin | Push the pin through the pocket and both legs, head side first, until the barb comes out the other side | The barb clicks onto the outside and can be pushed back out by pinching it. The U-frame clicks in both the folded and deployed positions and stops at the end of its travel. The inner leg clicks into the U-frame when folded and can be flipped out on its own |
+| B + 2 anti-slip strips | Slide the strips onto the leg tips | They stay on, and lie flat on the desk when deployed |
+| C long slot + Muse65 foot cup | Place the foot cup in the slot | It fits without wobbling |
+| C small round recess + anti-slip pad | Press the pad in | It goes in and does not fall out when flipped over |
+| D round recess + F20 foot cup | Place the foot cup in the recess | It fits without wobbling |
+| E built-in retaining clip + TPU liner | Stick the liner to the inside of the clip wall | The wall is straight and does not snap easily; the liner stays on |
+| Final parts: top cover + magnets | Put the cover back so that the pad recesses line up with the protruding frame magnets | It slides into place and is held by the magnets. It stays on when the whole setup is lifted, and comes off when pulled straight up |
+
+If anything is too tight or too loose, note which part and roughly by how much, and report it to the designer. The tolerances will then be adjusted and new files exported.
+
+## Known open items
+
+- The retaining-clip walls are now **printed as part of the frame** (no glue). The TPU liners inside the walls are separate parts. During assembly, attach them to the inside of the walls with a little glue or double-sided tape, on the frame side only, never on the keyboard.
+- This is a concept design. Some keyboard dimensions were estimated from photos, so fine-tuning may be needed after the first assembly.

@@ -188,4 +188,4 @@ The test kit is cut directly from the final parts, so it has the same tolerances
   - An integrated clip sample.
 - **TPU:** Muse65 and F20 foot cups, an anti-slip pad, a clip liner, and two kickstand strips.
 
-The print-shop instructions and test-fit checklist are in [`代工列印說明.md`](../%E4%BB%A3%E5%B7%A5%E5%88%97%E5%8D%B0%E8%AA%AA%E6%98%8E.md) (Traditional Chinese).
+The print-shop instructions and test-fit checklist are in [PRINT_GUIDE.md](../PRINT_GUIDE.md).

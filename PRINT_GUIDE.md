@@ -22,16 +22,32 @@ The test kit is made of small sections cut from the final parts, so its toleranc
 | File | Material | Parts | Notes |
 |---|---|---|---|
 | [`print_ready/1_止滑墊_TPU.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl) | TPU 95A | 39 | Soft parts |
-| [`print_ready/2_骨架主體_PETG_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PETG_repaired.stl) | PETG | 2 | Left and right frame halves (retaining clips are built in). About 205 × 305 mm in total: **print them on two plates** |
-| [`print_ready/3_其他部件_PETG_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PETG_repaired.stl) | PETG | 12 | 2 top covers, 4 clamp plates, 4 kickstand legs, 2 kickstand pins |
+| [`print_ready/2_骨架主體_PLA_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl) | PETG | 2 | Left and right frame halves (retaining clips are built in). About 205 × 305 mm in total: **print them on two plates** |
+| [`print_ready/3_其他部件_PLA_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl) | PETG | 12 | 2 top covers, 4 clamp plates, 4 kickstand legs, 2 kickstand pins |
+
+### Budget option: sprued files (for per-part pricing)
+
+The parts in each of these files are joined by thin sprue bars into **one solid**, so a shop that prices per part counts it as 1. The bars sit on the bed (1.6 × 1.0 mm in the middle, narrowing to a 0.8 × 0.6 mm neck at each part). Snip them flush with flush cutters; only a small dot is left on the part's bottom edge.
+
+| File | Material / color | Parts → billed |
+|---|---|---|
+| [`test_kit/1_試裝套件_PETG_sprued.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_sprued.stl) | PETG | 11 → 1 |
+| [`test_kit/2_試裝套件_TPU_sprued.stl`](test_kit/2_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_TPU_sprued.stl) | TPU 95A | 6 → 1 |
+| [`print_ready/1_止滑墊_TPU_sprued.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU_sprued.stl) | TPU 95A | 39 → 1 |
+| [`print_ready/2_骨架主體_PLA_sprued.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_sprued.stl) | Cream | 2 → 1 (about 205 × 305 mm, needs a large printer; otherwise print the two original parts) |
+| [`print_ready/3_其他部件_PLA_sprued.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_sprued.stl) | Sakura pink | 12 → 1 |
+
+- The sprues are built on the existing layout. **Do not split or re-arrange the parts in the slicer.**
+- Some shops still price sprued parts per piece. Ask before ordering.
+- To regenerate: `blender -b --factory-startup --python add_sprues.py -- <stl> ...` (see [`add_sprues.py`](add_sprues.py)).
 
 ---
 
 ## Materials and colors
 
 - **PETG:**
-  - Cream white for the frame, clamp plates and kickstands.
-  - **Sakura pink for the 2 top covers.** They are the two largest thin shells in `3_其他部件`.
+  - Cream white for the frame.
+  - **Sakura pink for everything in `3_其他部件`** (top covers, clamp plates, kickstands, pins).
 - **TPU 95A:**
   - White is fine.
   - **Beige for the 4 kickstand anti-slip strips.** White also works if beige is not available.

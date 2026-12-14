@@ -173,8 +173,8 @@ Parts are already oriented and laid out for a 256 × 256 mm bed (ASSUMED). If th
 | File | Material | Contents |
 |---|---|---|
 | `1_止滑墊_TPU.stl` | TPU 95A | All soft parts: anti-slip pads, foot cups, liners, F-row pads, kickstand strips |
-| `2_骨架主體_PETG_repaired.stl` | PETG | Both frame halves. Together they are 205 × 305 mm, **larger than a 256 bed**: split the file into objects and move one half to a second plate |
-| `3_其他部件_PETG_repaired.stl` | PETG | Covers, clamp plates, kickstand legs, pins |
+| `2_骨架主體_PLA_repaired.stl` | PETG | Both frame halves. Together they are 205 × 305 mm, **larger than a 256 bed**: split the file into objects and move one half to a second plate |
+| `3_其他部件_PLA_repaired.stl` | PETG | Covers, clamp plates, kickstand legs, pins |
 
 ### Test kit (`test_kit/`)
 

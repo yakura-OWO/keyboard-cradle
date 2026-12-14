@@ -27,7 +27,7 @@ The test kit is made of small sections cut from the final parts, so its toleranc
 
 ### Budget option: sprued files (for per-part pricing)
 
-The parts in each of these files are joined by thin sprue bars into **one solid**, so a shop that prices per part counts it as 1. The bars sit on the bed (1.6 × 1.0 mm in the middle, narrowing to a 0.8 × 0.6 mm neck at each part). Snip them flush with flush cutters; only a small dot is left on the part's bottom edge.
+The parts in each of these files are joined by thin sprue bars into **one solid**, so a shop that prices per part counts it as 1. The bars sit on the bed (2.5 × 2.0 mm in the middle, narrowing to a 1.5 × 1.5 mm neck at each part; on parts thinner than 1.5 mm the neck is as tall as the part). Snip them flush with flush cutters; only a small dot is left on the part's bottom edge.
 
 | File | Material / color | Parts → billed |
 |---|---|---|
@@ -40,6 +40,25 @@ The parts in each of these files are joined by thin sprue bars into **one solid*
 - The sprues are built on the existing layout. **Do not split or re-arrange the parts in the slicer.**
 - Some shops still price sprued parts per piece. Ask before ordering.
 - To regenerate: `blender -b --factory-startup --python add_sprues.py -- <stl> ...` (see [`add_sprues.py`](add_sprues.py)).
+
+### Built-in support version (for shops that do not add supports)
+
+Use these 3 files if a shop says the overhangs will collapse and will not add supports itself. These 3 files have **no sprue bars**; every part is separate.
+
+- **The F1–F12 support towers are solid.** The open windows under the tower tops are filled, so they need no support. The windows were only for looks and weight, so filling them does not affect assembly.
+- **Other overhangs** have 2 × 2 mm support pillars under them, with a 0.25 mm gap between the pillar top and the part. Break them off with pliers after printing.
+
+| File | Parts | Loose support pillars | What is supported |
+|---|---|---|---|
+| [`test_kit/1_試裝套件_PETG_內建支撐.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_%E5%85%A7%E5%BB%BA%E6%94%AF%E6%92%90.stl) | 11 | 25 | Kickstand pocket roof, kickstand hinges |
+| [`print_ready/2_骨架主體_PLA_內建支撐.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_%E5%85%A7%E5%BB%BA%E6%94%AF%E6%92%90.stl) | 2 | 75 | Kickstand pocket roofs (towers are now solid) |
+| [`print_ready/3_其他部件_PLA_內建支撐.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_%E5%85%A7%E5%BB%BA%E6%94%AF%E6%92%90.stl) | 12 | 0 | Magnet pads at both ends of the covers, kickstand leg hinges (pillars grow from the part's inner face, so they add no pieces) |
+
+- **Turn off automatic supports in the slicer.** The supports are already in the model.
+- Loose support pillars stand on the bed by themselves. If the shop prices by the number of bodies in the file, tell them these are supports, not parts.
+- Pillars that grow from a part's inner face (such as inside the covers) leave a 2 × 2 mm mark there, on hidden faces only.
+- Ledges narrower than 1.5 mm get no support; FDM prints them as they are. Two small overhangs on the frame (about 2 × 4 mm, 3.5 mm above the bed, next to a wall) also have no pillar.
+- The TPU files do not need this version.
 
 ---
 

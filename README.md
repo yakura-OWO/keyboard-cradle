@@ -29,7 +29,7 @@ A hidden 3D-printed skeleton that holds a **Muse65**, a **12-key F1–F12 bar**,
 | 2. Print (3-file set) | [`print_ready/`](print_ready/), or one file per plate in [`print_plates/`](print_plates/) |
 | 3. Buy | 8 × Ø5 × 2 mm neodymium magnets, a little CA glue, and optionally 3 mm silicone sheet for the anti-slip pads |
 
-Use PETG for the rigid parts (sakura pink) and TPU 95A for the soft parts. Print-shop notes and the test-fit checklist: [PRINT_GUIDE.md](PRINT_GUIDE.md).
+Use PLA for the rigid parts (sakura pink) and TPU 95A for the soft parts. Print-shop notes and the test-fit checklist: [PRINT_GUIDE.md](PRINT_GUIDE.md).
 
 ### What is in the 3-file set
 

@@ -12,18 +12,18 @@ It is printed in two stages. **Print the test kit first; print the final parts o
 
 | File | Material | Parts |
 |---|---|---|
-| [`test_kit/1_試裝套件_PETG_repaired.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_repaired.stl) | PETG | 11 |
+| [`test_kit/1_試裝套件_PETG_repaired.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_repaired.stl) | PLA | 11 |
 | [`test_kit/2_試裝套件_TPU.stl`](test_kit/2_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_TPU.stl) | TPU 95A | 6 |
 
-The test kit is made of small sections cut from the final parts, so its tolerances are exactly the same. Please send the printed kit back for a test fit. **Print Stage 2 only after the fit is confirmed.**
+The test kit is made of small sections cut from the final parts, so its tolerances are exactly the same. The file name says PETG, but **print it in PLA like the final parts**, so the fit is representative. Please send the printed kit back for a test fit. **Print Stage 2 only after the fit is confirmed.**
 
 ## Stage 2: Final parts
 
 | File | Material | Parts | Notes |
 |---|---|---|---|
 | [`print_ready/1_止滑墊_TPU.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl) | TPU 95A | 39 | Soft parts |
-| [`print_ready/2_骨架主體_PLA_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl) | PETG | 2 | Left and right frame halves (retaining clips are built in). About 205 × 305 mm in total: **print them on two plates** |
-| [`print_ready/3_其他部件_PLA_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl) | PETG | 12 | 2 top covers, 4 clamp plates, 4 kickstand legs, 2 kickstand pins |
+| [`print_ready/2_骨架主體_PLA_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl) | PLA | 2 | Left and right frame halves (retaining clips are built in). About 205 × 305 mm in total: **print them on two plates** |
+| [`print_ready/3_其他部件_PLA_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl) | PLA | 12 | 2 top covers, 4 clamp plates, 4 kickstand legs, 2 kickstand pins |
 
 ### Budget option: sprued files (for per-part pricing)
 
@@ -31,7 +31,7 @@ The parts in each of these files are joined by thin sprue bars into **one solid*
 
 | File | Material / color | Parts → billed |
 |---|---|---|
-| [`test_kit/1_試裝套件_PETG_sprued.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_sprued.stl) | PETG | 11 → 1 |
+| [`test_kit/1_試裝套件_PETG_sprued.stl`](test_kit/1_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_PETG_sprued.stl) | PLA | 11 → 1 |
 | [`test_kit/2_試裝套件_TPU_sprued.stl`](test_kit/2_%E8%A9%A6%E8%A3%9D%E5%A5%97%E4%BB%B6_TPU_sprued.stl) | TPU 95A | 6 → 1 |
 | [`print_ready/1_止滑墊_TPU_sprued.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU_sprued.stl) | TPU 95A | 39 → 1 |
 | [`print_ready/2_骨架主體_PLA_sprued.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_sprued.stl) | Cream | 2 → 1 (about 205 × 305 mm, needs a large printer; otherwise print the two original parts) |
@@ -64,7 +64,7 @@ Use these 3 files if a shop says the overhangs will collapse and will not add su
 
 ## Materials and colors
 
-- **PETG:**
+- **PLA:**
   - Cream white for the frame.
   - **Sakura pink for everything in `3_其他部件`** (top covers, clamp plates, kickstands, pins).
 - **TPU 95A:**
@@ -73,7 +73,7 @@ Use these 3 files if a shop says the overhangs will collapse and will not add su
 
 ## Recommended print settings
 
-| Setting | PETG | TPU 95A |
+| Setting | PLA | TPU 95A |
 |---|---|---|
 | Nozzle | 0.4 mm | 0.4 mm |
 | Layer height | 0.2 mm | 0.2 mm |

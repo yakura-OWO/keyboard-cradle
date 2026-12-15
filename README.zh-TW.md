@@ -31,6 +31,20 @@
 
 硬件用 PETG（櫻花粉），軟件用 TPU 95A。給代工的說明與試裝檢查表：[`代工列印說明.md`](%E4%BB%A3%E5%B7%A5%E5%88%97%E5%8D%B0%E8%AA%AA%E6%98%8E.md)。
 
+### 3 檔版的內容
+
+**[`1_止滑墊_TPU.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl)**：軟件 39 件（腳墊杯、襯墊、止滑墊）
+
+[![止滑墊](renders/print_ready_1_tpu_pads.png)](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl)
+
+**[`2_骨架主體_PLA_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl)**：骨架左右兩段，合計 205 × 305 mm，平台放不下就分兩盤印
+
+[![骨架主體](renders/print_ready_2_frame.png)](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl)
+
+**[`3_其他部件_PLA_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl)**：12 件（上蓋 2、夾扣板 4、腳架 4、插銷 2）
+
+[![其他部件](renders/print_ready_3_other_parts.png)](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl)
+
 ## 自訂
 
 打開 Blender 5.3，在 Python 主控台執行：

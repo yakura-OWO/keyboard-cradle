@@ -31,6 +31,20 @@ A hidden 3D-printed skeleton that holds a **Muse65**, a **12-key F1–F12 bar**,
 
 Use PETG for the rigid parts (sakura pink) and TPU 95A for the soft parts. Print-shop notes and the test-fit checklist: [PRINT_GUIDE.md](PRINT_GUIDE.md).
 
+### What is in the 3-file set
+
+**[`1_止滑墊_TPU.stl`](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl)**: 39 soft parts (foot cups, liners, anti-slip pads)
+
+[![TPU pads](renders/print_ready_1_tpu_pads.png)](print_ready/1_%E6%AD%A2%E6%BB%91%E5%A2%8A_TPU.stl)
+
+**[`2_骨架主體_PLA_repaired.stl`](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl)**: the two frame halves, 205 × 305 mm together. Print them on separate plates if your bed is smaller.
+
+[![Frame halves](renders/print_ready_2_frame.png)](print_ready/2_%E9%AA%A8%E6%9E%B6%E4%B8%BB%E9%AB%94_PLA_repaired.stl)
+
+**[`3_其他部件_PLA_repaired.stl`](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl)**: 12 parts (2 top covers, 4 clamp plates, 4 kickstand legs, 2 hinge pins)
+
+[![Other parts](renders/print_ready_3_other_parts.png)](print_ready/3_%E5%85%B6%E4%BB%96%E9%83%A8%E4%BB%B6_PLA_repaired.stl)
+
 ## Customize
 
 Open Blender 5.3, then run in the Python console:
